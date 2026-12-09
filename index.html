@@ -15,7 +15,6 @@
   --accent:#5a8a4a; --accent-light:#7ab86a;
   --shadow:0 8px 32px rgba(80,50,20,0.15);
   --wood:#8a6a3a; --wood-dark:#5a4a2a;
-  --sky:#87ceeb; --star:#fff8e0;
 }
 body.night{
   --bg1:#0a1628; --bg2:#0f1f38; --bg3:#162a48;
@@ -24,7 +23,6 @@ body.night{
   --gold:#c0d8ff; --gold-soft:#80b0ff;
   --accent:#6080b0; --accent-light:#80a0d0;
   --shadow:0 8px 32px rgba(0,0,0,0.4);
-  --sky:#0a1628; --star:#c0d8ff;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -37,8 +35,6 @@ body{
 body.night{background:linear-gradient(180deg,#0a1628 0%,#0f1f38 50%,#162a48 100%)}
 #bgCanvas{position:fixed;inset:0;pointer-events:none;z-index:0;width:100%;height:100%}
 .wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 20px}
-
-/* Topbar */
 .topbar{display:flex;align-items:center;justify-content:space-between;padding:16px 0;flex-wrap:wrap;gap:10px}
 .brand{display:flex;align-items:center;gap:12px}
 .brand-icon{
@@ -59,8 +55,6 @@ body.night .brand-icon{box-shadow:0 0 24px rgba(120,160,255,0.6);filter:brightne
 .controls button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
 .lang-switch{display:flex;gap:4px}
 .lang-switch button{padding:6px 10px;font-size:12px}
-
-/* Hero */
 .hero{text-align:center;padding:40px 0 20px}
 .hero h2{font-size:clamp(22px,4vw,36px);font-weight:800;color:var(--text);margin-bottom:8px}
 .hero p{color:var(--text-dim);font-size:15px;margin-bottom:16px}
@@ -70,8 +64,6 @@ body.night .brand-icon{box-shadow:0 0 24px rgba(120,160,255,0.6);filter:brightne
   box-shadow:0 6px 24px rgba(212,160,23,0.4);transition:transform .2s;border:none;cursor:pointer;
 }
 .btn-play:hover{transform:translateY(-3px)}
-
-/* Cards */
 .section{margin:40px 0}
 .section-title{font-size:22px;font-weight:800;color:var(--text);text-align:center;margin-bottom:20px}
 .card{
@@ -94,19 +86,13 @@ body.night .brand-icon{box-shadow:0 0 24px rgba(120,160,255,0.6);filter:brightne
   display:inline-block;background:var(--gold-soft);color:var(--wood-dark);
   padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700;margin-bottom:10px;
 }
-
-/* Fireworks canvas */
 #fwCanvas{width:100%;height:200px;border-radius:14px;background:#1a1a2a;cursor:crosshair;display:block}
-
-/* Tea status */
 .tea-status{display:flex;align-items:center;gap:12px;padding:14px;background:var(--card);border-radius:14px;margin-top:14px}
 .tea-dot{width:12px;height:12px;border-radius:50%;background:var(--accent-light);animation:pulse 2s infinite}
 .tea-dot.active{background:#ff6b35;animation:pulse 1s infinite}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.6;transform:scale(1.2)}}
 .tea-text{font-size:14px;font-weight:600;color:var(--text)}
 .tea-countdown{font-size:13px;color:var(--text-dim);font-variant-numeric:tabular-nums}
-
-/* Demo area */
 .demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 @media(max-width:700px){.demo-grid{grid-template-columns:1fr}}
 #m3Canvas{width:320px;height:320px;touch-action:none;border-radius:14px;background:#1a2a1a;display:block;margin:0 auto;cursor:pointer}
@@ -118,18 +104,13 @@ body.night .brand-icon{box-shadow:0 0 24px rgba(120,160,255,0.6);filter:brightne
 }
 .merge-cell:hover{background:rgba(255,255,255,0.2)}
 .merge-cell.selected{background:rgba(122,184,106,0.4);border:2px solid var(--accent-light);transform:scale(1.08)}
-
-/* Calendar */
 .cal-wrap{background:var(--card);border-radius:18px;padding:20px}
 .cal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
 .cal-header button{background:var(--gold);color:#fff;border:none;padding:8px 16px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
 .cal-header h4{font-size:17px;color:var(--text)}
 .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
 .cal-dow{font-size:11px;color:var(--text-dim);padding:6px 0;font-weight:700}
-.cal-day{
-  padding:8px 0;font-size:13px;border-radius:8px;cursor:pointer;color:var(--text);
-  transition:background .2s;
-}
+.cal-day{padding:8px 0;font-size:13px;border-radius:8px;cursor:pointer;color:var(--text);transition:background .2s}
 .cal-day:hover{background:rgba(212,160,23,0.2)}
 .cal-day.today{background:var(--gold);color:#fff;font-weight:800}
 .cal-day.festival{background:rgba(255,100,50,0.3);font-weight:700}
@@ -141,17 +122,10 @@ body.night .brand-icon{box-shadow:0 0 24px rgba(120,160,255,0.6);filter:brightne
 }
 .diary-box h5{font-size:15px;margin-bottom:8px;color:#ffd166}
 .diary-box .story{color:#d0c0a0;font-size:13px;margin-top:8px}
-
-/* Footer */
-footer{
-  margin-top:60px;padding:30px 0;border-top:1px solid var(--card-border);text-align:center;
-  color:var(--text-dim);font-size:13px;
-}
+footer{margin-top:60px;padding:30px 0;border-top:1px solid var(--card-border);text-align:center;color:var(--text-dim);font-size:13px}
 footer a{color:var(--accent);text-decoration:none;margin:0 8px}
 footer a:hover{color:var(--gold)}
 .footer-links{margin-bottom:12px}
-
-/* Toast */
 .toast{
   position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(120px);
   background:var(--accent);color:#fff;padding:12px 24px;border-radius:12px;font-weight:700;
@@ -159,13 +133,27 @@ footer a:hover{color:var(--gold)}
   box-shadow:0 8px 30px rgba(0,0,0,0.3);max-width:90vw;text-align:center;
 }
 .toast.show{transform:translateX(-50%) translateY(0)}
+.shorts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:600px){.shorts-grid{grid-template-columns:repeat(2,1fr)}}
+.shorts-item{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;cursor:pointer;background:#000;transition:transform .2s}
+.shorts-item:hover{transform:scale(1.03)}
+.shorts-item img{width:100%;height:100%;object-fit:cover;display:block;margin:0;border-radius:0}
+.shorts-item .play-icon{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.3);font-size:40px;color:#fff;pointer-events:none}
+.btn-subscribe{display:inline-flex;align-items:center;gap:8px;background:#ff0000;color:#fff;text-decoration:none;font-weight:700;padding:12px 28px;border-radius:12px;font-size:15px;margin-top:16px;transition:transform .2s}
+.btn-subscribe:hover{transform:translateY(-2px)}
+.shorts-lightbox{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.92);display:none;align-items:center;justify-content:center;flex-direction:column;gap:16px}
+.shorts-lightbox.show{display:flex}
+.shorts-lightbox iframe{width:min(90vw, 400px);height:min(80vh, 711px);border:0;border-radius:14px}
+.shorts-lb-controls{display:flex;gap:12px}
+.shorts-lb-controls button{background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);color:#fff;padding:10px 20px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;transition:background .2s}
+.shorts-lb-controls button:hover{background:rgba(255,255,255,0.3)}
+.shorts-lb-close{position:absolute;top:20px;right:20px;background:rgba(255,255,255,0.2);border:none;color:#fff;width:44px;height:44px;border-radius:50%;font-size:24px;cursor:pointer;font-family:inherit}
 </style>
-</head>
+</head> 
 <body>
 <canvas id="bgCanvas"></canvas>
 <div class="wrap">
 
-  <!-- Topbar -->
   <div class="topbar">
     <div class="brand">
       <img class="brand-icon" src="brand_icon.png" alt="Mystery Forest Studio" onerror="this.onerror=null;this.src='brand_icon.PNG'">
@@ -185,14 +173,12 @@ footer a:hover{color:var(--gold)}
     </div>
   </div>
 
-  <!-- Hero -->
   <div class="hero">
     <h2 id="heroTitle">歡迎回到神秘森林咖啡屋</h2>
     <p id="heroSub">推開木門，喝杯熱茶，慢慢合成屬於你的森林</p>
     <a class="btn-play" href="https://play.google.com/store/apps/details?id=org.mysteryforest.mysteryforest" target="_blank" rel="noopener" id="heroBtn">Google Play 下載</a>
   </div>
 
-  <!-- Featured -->
   <div class="section">
     <h2 class="section-title" id="featuredTitle">Mystery Forest: Merge Legend</h2>
     <div class="card-grid">
@@ -216,7 +202,14 @@ footer a:hover{color:var(--gold)}
     </div>
   </div>
 
-  <!-- Games -->
+  <div class="section">
+    <h2 class="section-title" id="shortsTitle">官方 Shorts</h2>
+    <div class="shorts-grid" id="shortsGrid"></div>
+    <div style="text-align:center">
+      <a class="btn-subscribe" href="https://www.youtube.com/@MysteryForestStudio" target="_blank" rel="noopener" id="btnSubscribe">▶ 訂閱 YouTube 頻道</a>
+    </div>
+  </div>
+
   <div class="section">
     <h2 class="section-title" id="gamesTitle">作品展示</h2>
     <div class="card-grid">
@@ -235,7 +228,6 @@ footer a:hover{color:var(--gold)}
     </div>
   </div>
 
-  <!-- Demos -->
   <div class="section">
     <h2 class="section-title" id="demoTitle">互動試玩</h2>
     <div class="demo-grid">
@@ -254,7 +246,6 @@ footer a:hover{color:var(--gold)}
     </div>
   </div>
 
-  <!-- Calendar -->
   <div class="section">
     <h2 class="section-title" id="calTitle">森林手繪掛曆</h2>
     <div class="cal-wrap">
@@ -272,7 +263,6 @@ footer a:hover{color:var(--gold)}
     </div>
   </div>
 
-  <!-- Footer -->
   <footer>
     <div class="footer-links">
       <a href="https://play.google.com/store/apps/details?id=org.mysteryforest.mysteryforest" target="_blank" rel="noopener" id="footerPlay">Google Play</a>
@@ -284,143 +274,96 @@ footer a:hover{color:var(--gold)}
 
 </div>
 <div class="toast" id="toast"></div>
+
+<div class="shorts-lightbox" id="shortsLightbox">
+  <button class="shorts-lb-close" id="shortsLbClose">✕</button>
+  <iframe id="shortsLbFrame" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+  <div class="shorts-lb-controls">
+    <button id="shortsPrev">◀ 上一條</button>
+    <button id="shortsNext">下一條 ▶</button>
+  </div>
+</div>
 <script>
-/* ============ i18n ============ */
 var I18N = {
   zh: {
-    studioSub: "歡迎回到神秘森林咖啡屋",
-    heroTitle: "歡迎回到神秘森林咖啡屋",
-    heroSub: "推開木門，喝杯熱茶，慢慢合成屬於你的森林",
-    heroBtn: "Google Play 下載",
-    featuredTitle: "Mystery Forest: Merge Legend",
-    fwTitle: "森林莊園煙花匯演",
-    fwDesc: "點擊下方畫布，親手點放屬於你的雪花煙花",
-    teaTitle: "每日三時段森林盛會",
-    gamesTitle: "作品展示",
-    app1Desc: "治癒系森林合成遊戲，已上架 Google Play",
-    app1Btn: "Google Play 下載",
-    app2Badge: "即將登場 · Coming Soon",
-    app2Desc: "精靈主題新作，5×5 森林轉珠消除",
-    demoTitle: "互動試玩",
-    m3Title: "Spirit Grove 森林轉珠",
-    m3Desc: "拖曳交換相鄰寶珠，連成 3 顆以上消除得分",
-    m3Score: "分數：{s}",
-    mergeTitle: "4×4 迷你森林合成",
-    mergeDesc: "點擊兩個相同物品合成進化",
-    mergeScore: "合成次數：{s}",
-    calTitle: "森林手繪掛曆",
-    calPrev: "← 上一月",
-    calNext: "下一月 →",
-    calMonth: "{y}年{m}月",
-    diaryTitle: "管家日記",
-    diaryPlaceholder: "點擊日期查看管家日記",
-    footerPlay: "Google Play",
-    footerPrivacy: "隱私權政策",
-    footerContact: "聯絡我們",
+    studioSub: "歡迎回到神秘森林咖啡屋", heroTitle: "歡迎回到神秘森林咖啡屋",
+    heroSub: "推開木門，喝杯熱茶，慢慢合成屬於你的森林", heroBtn: "Google Play 下載",
+    featuredTitle: "Mystery Forest: Merge Legend", fwTitle: "森林莊園煙花匯演",
+    fwDesc: "點擊下方畫布，親手點放屬於你的雪花煙花", teaTitle: "每日三時段森林盛會",
+    shortsTitle: "官方 Shorts", btnSubscribe: "▶ 訂閱 YouTube 頻道", gamesTitle: "作品展示",
+    app1Desc: "治癒系森林合成遊戲，已上架 Google Play", app1Btn: "Google Play 下載",
+    app2Badge: "即將登場 · Coming Soon", app2Desc: "精靈主題新作，5×5 森林轉珠消除",
+    demoTitle: "互動試玩", m3Title: "Spirit Grove 森林轉珠",
+    m3Desc: "拖曳交換相鄰寶珠，連成 3 顆以上消除得分", m3Score: "分數：{s}",
+    mergeTitle: "4×4 迷你森林合成", mergeDesc: "點擊兩個相同物品合成進化", mergeScore: "合成次數：{s}",
+    calTitle: "森林手繪掛曆", calPrev: "← 上一月", calNext: "下一月 →", calMonth: "{y}年{m}月",
+    diaryTitle: "管家日記", diaryPlaceholder: "點擊日期查看管家日記",
+    footerPlay: "Google Play", footerPrivacy: "隱私權政策", footerContact: "聯絡我們",
     footerCopyright: "© 2026 Mystery Forest Studio. All rights reserved.",
-    dayOn: "開燈", dayOff: "熄燈",
-    soundOn: "音效開", soundOff: "靜音",
-    teaLoading: "載入中...",
-    teaActive: "🔥 {name} 進行中（雙倍金幣）",
+    dayOn: "開燈", dayOff: "熄燈", soundOn: "音效開", soundOff: "靜音",
+    teaLoading: "載入中...", teaActive: "🔥 {name} 進行中（雙倍金幣）",
     teaNext: "⏳ 距離下一場【{name}】倒數 {time}",
-    teaNames: ["午間採果", "晚間星光守護", "夜幕派禮"],
+    teaNames: ["午間採果","晚間星光守護","夜幕派禮"],
     diaryNormal: "🌿 管家日記：推開咖啡屋的木門，喝杯熱茶，慢慢合成屬於你的森林。",
     diaryNormalStory: "📖 今日小故事：清晨的第一縷陽光穿過苔蘚，管家先為咖啡屋煮好一壺森林晨茶。",
     diaryFestival: "🎄 管家日記：今日森林正為【{name}】佈置雪花與燈飾，點上方煙花區一起慶祝吧！",
     diaryVersion: "🚀 版本紀念日：v1.0.18 維港級煙花＆每日三時段盛會慶典版正式上線！",
-    toastCopy: "✅ 已複製",
     toastMergeMax: "👑 森林皇冠！前往 Google Play 下載完整版",
+    shortsClose: "✕", shortsPrev: "◀ 上一條", shortsNext: "下一條 ▶"
   },
   en: {
-    studioSub: "Welcome back to Mystery Forest Cafe",
-    heroTitle: "Welcome back to Mystery Forest Cafe",
-    heroSub: "Open the wooden door, sip some tea, and merge your own forest",
-    heroBtn: "Download on Google Play",
-    featuredTitle: "Mystery Forest: Merge Legend",
-    fwTitle: "Manor Fireworks Show",
-    fwDesc: "Tap the canvas below to set off your own snowflake fireworks",
-    teaTitle: "Daily Three-Session Forest Gathering",
-    gamesTitle: "Our Games",
-    app1Desc: "Healing forest merge game, now on Google Play",
-    app1Btn: "Download on Google Play",
-    app2Badge: "Coming Soon",
-    app2Desc: "Spirit-themed new title, 5×5 forest match-3",
-    demoTitle: "Interactive Demos",
-    m3Title: "Spirit Grove Match-3",
-    m3Desc: "Drag to swap adjacent orbs, match 3+ to clear",
-    m3Score: "Score: {s}",
-    mergeTitle: "4×4 Mini Merge",
-    mergeDesc: "Tap two identical items to merge and evolve",
-    mergeScore: "Merges: {s}",
-    calTitle: "Hand-drawn Forest Calendar",
-    calPrev: "← Prev",
-    calNext: "Next →",
-    calMonth: "{y}/{m}",
-    diaryTitle: "Steward's Diary",
-    diaryPlaceholder: "Tap a date to read the Steward's diary",
-    footerPlay: "Google Play",
-    footerPrivacy: "Privacy Policy",
-    footerContact: "Contact",
+    studioSub: "Welcome back to Mystery Forest Cafe", heroTitle: "Welcome back to Mystery Forest Cafe",
+    heroSub: "Open the wooden door, sip some tea, and merge your own forest", heroBtn: "Download on Google Play",
+    featuredTitle: "Mystery Forest: Merge Legend", fwTitle: "Manor Fireworks Show",
+    fwDesc: "Tap the canvas below to set off your own snowflake fireworks", teaTitle: "Daily Three-Session Forest Gathering",
+    shortsTitle: "Official Shorts", btnSubscribe: "▶ Subscribe on YouTube", gamesTitle: "Our Games",
+    app1Desc: "Healing forest merge game, now on Google Play", app1Btn: "Download on Google Play",
+    app2Badge: "Coming Soon", app2Desc: "Spirit-themed new title, 5×5 forest match-3",
+    demoTitle: "Interactive Demos", m3Title: "Spirit Grove Match-3",
+    m3Desc: "Drag to swap adjacent orbs, match 3+ to clear", m3Score: "Score: {s}",
+    mergeTitle: "4×4 Mini Merge", mergeDesc: "Tap two identical items to merge and evolve", mergeScore: "Merges: {s}",
+    calTitle: "Hand-drawn Forest Calendar", calPrev: "← Prev", calNext: "Next →", calMonth: "{y}/{m}",
+    diaryTitle: "Steward's Diary", diaryPlaceholder: "Tap a date to read the Steward's diary",
+    footerPlay: "Google Play", footerPrivacy: "Privacy Policy", footerContact: "Contact",
     footerCopyright: "© 2026 Mystery Forest Studio. All rights reserved.",
-    dayOn: "Lights On", dayOff: "Lights Off",
-    soundOn: "Sound On", soundOff: "Muted",
-    teaLoading: "Loading...",
-    teaActive: "🔥 {name} is live (Double Coins)",
+    dayOn: "Lights On", dayOff: "Lights Off", soundOn: "Sound On", soundOff: "Muted",
+    teaLoading: "Loading...", teaActive: "🔥 {name} is live (Double Coins)",
     teaNext: "⏳ Next: {name} in {time}",
-    teaNames: ["Noon Harvest", "Starlight Watch", "Night Gift"],
+    teaNames: ["Noon Harvest","Starlight Watch","Night Gift"],
     diaryNormal: "🌿 Steward's Diary: Open the wooden door, sip tea, merge your forest.",
     diaryNormalStory: "📖 Today's Story: Morning light filters through moss as the Steward brews forest tea.",
     diaryFestival: "🎄 Steward's Diary: The forest is decorating for {name}. Join the fireworks above!",
     diaryVersion: "🚀 Version Anniversary: v1.0.18 Fireworks & Three-Session Celebration is live!",
-    toastCopy: "✅ Copied",
     toastMergeMax: "👑 Forest Crown! Download the full version on Google Play",
+    shortsClose: "✕", shortsPrev: "◀ Prev", shortsNext: "Next ▶"
   },
   ja: {
-    studioSub: "神秘の森のカフェへようこそ",
-    heroTitle: "神秘の森のカフェへようこそ",
-    heroSub: "木の扉を開けて、お茶を飲みながら森を合成しよう",
-    heroBtn: "Google Play でダウンロード",
-    featuredTitle: "Mystery Forest: Merge Legend",
-    fwTitle: "森の館の花火ショー",
-    fwDesc: "下のキャンバスをタップして、雪の花火を打ち上げよう",
-    teaTitle: "毎日3回の森の集い",
-    gamesTitle: "作品紹介",
-    app1Desc: "癒し系森マージゲーム、Google Play で配信中",
-    app1Btn: "Google Play でダウンロード",
-    app2Badge: "近日公開 · Coming Soon",
-    app2Desc: "精霊テーマの新作、5×5 森のマッチ3",
-    demoTitle: "インタラクティブ体験",
-    m3Title: "Spirit Grove マッチ3",
-    m3Desc: "隣接するオーブをドラッグして交換、3個以上で消去",
-    m3Score: "スコア：{s}",
-    mergeTitle: "4×4 ミニマージ",
-    mergeDesc: "同じアイテムを2つタップして合成進化",
-    mergeScore: "合成回数：{s}",
-    calTitle: "手描き森のカレンダー",
-    calPrev: "← 前月",
-    calNext: "翌月 →",
-    calMonth: "{y}年{m}月",
-    diaryTitle: "執事の日記",
-    diaryPlaceholder: "日付をタップして執事の日記を読む",
-    footerPlay: "Google Play",
-    footerPrivacy: "プライバシーポリシー",
-    footerContact: "お問い合わせ",
+    studioSub: "神秘の森のカフェへようこそ", heroTitle: "神秘の森のカフェへようこそ",
+    heroSub: "木の扉を開けて、お茶を飲みながら森を合成しよう", heroBtn: "Google Play でダウンロード",
+    featuredTitle: "Mystery Forest: Merge Legend", fwTitle: "森の館の花火ショー",
+    fwDesc: "下のキャンバスをタップして、雪の花火を打ち上げよう", teaTitle: "毎日3回の森の集い",
+    shortsTitle: "公式ショート", btnSubscribe: "▶ YouTube チャンネル登録", gamesTitle: "作品紹介",
+    app1Desc: "癒し系森マージゲーム、Google Play で配信中", app1Btn: "Google Play でダウンロード",
+    app2Badge: "近日公開 · Coming Soon", app2Desc: "精霊テーマの新作、5×5 森のマッチ3",
+    demoTitle: "インタラクティブ体験", m3Title: "Spirit Grove マッチ3",
+    m3Desc: "隣接するオーブをドラッグして交換、3個以上で消去", m3Score: "スコア：{s}",
+    mergeTitle: "4×4 ミニマージ", mergeDesc: "同じアイテムを2つタップして合成進化", mergeScore: "合成回数：{s}",
+    calTitle: "手描き森のカレンダー", calPrev: "← 前月", calNext: "翌月 →", calMonth: "{y}年{m}月",
+    diaryTitle: "執事の日記", diaryPlaceholder: "日付をタップして執事の日記を読む",
+    footerPlay: "Google Play", footerPrivacy: "プライバシーポリシー", footerContact: "お問い合わせ",
     footerCopyright: "© 2026 Mystery Forest Studio. All rights reserved.",
-    dayOn: "電気オン", dayOff: "電気オフ",
-    soundOn: "サウンドオン", soundOff: "ミュート",
-    teaLoading: "読み込み中...",
-    teaActive: "🔥 {name} 開催中（コイン2倍）",
+    dayOn: "電気オン", dayOff: "電気オフ", soundOn: "サウンドオン", soundOff: "ミュート",
+    teaLoading: "読み込み中...", teaActive: "🔥 {name} 開催中（コイン2倍）",
     teaNext: "⏳ 次回【{name}】まで {time}",
-    teaNames: ["昼の収穫", "星光の守り", "夜の贈り物"],
+    teaNames: ["昼の収穫","星光の守り","夜の贈り物"],
     diaryNormal: "🌿 執事の日記：木の扉を開けて、お茶を飲みながら森を合成しよう。",
     diaryNormalStory: "📖 今日の小話：朝の光が苔を通り抜け、執事が森の朝茶を淹れます。",
     diaryFestival: "🎄 執事の日記：森は{name}の飾り付け中。上の花火で一緒にお祝いしよう！",
     diaryVersion: "🚀 バージョン記念日：v1.0.18 花火＆毎日3回の集い記念版リリース！",
-    toastCopy: "✅ コピーしました",
     toastMergeMax: "👑 森の王冠！Google Play で完全版をダウンロード",
+    shortsClose: "✕", shortsPrev: "◀ 前へ", shortsNext: "次へ ▶"
   }
 };
-
 var currentLang = "zh";
 var LANG_KEY = "mf_lang";
 function t(key, vars){
@@ -432,31 +375,20 @@ function applyLang(lang){
   if(!I18N[lang]) lang = "zh";
   currentLang = lang;
   document.documentElement.lang = lang === "zh" ? "zh-Hant" : lang;
-  // Set text for elements with id matching i18n keys
-  var ids = ["studioSub","heroTitle","heroSub","heroBtn","featuredTitle","fwTitle","fwDesc","teaTitle","gamesTitle","app1Desc","app1Btn","app2Badge","app2Desc","demoTitle","m3Title","m3Desc","mergeTitle","mergeDesc","calTitle","diaryTitle","footerPlay","footerPrivacy","footerContact","footerCopyright"];
-  ids.forEach(function(id){
-    var el = document.getElementById(id);
-    if(el){
-      var key = id;
-      if(I18N[lang][key] !== undefined) el.textContent = t(key);
-    }
-  });
+  var ids = ["studioSub","heroTitle","heroSub","heroBtn","featuredTitle","fwTitle","fwDesc","teaTitle","shortsTitle","btnSubscribe","gamesTitle","app1Desc","app1Btn","app2Badge","app2Desc","demoTitle","m3Title","m3Desc","mergeTitle","mergeDesc","calTitle","diaryTitle","footerPlay","footerPrivacy","footerContact","footerCopyright"];
+  ids.forEach(function(id){ var el = document.getElementById(id); if(el && I18N[lang][id] !== undefined) el.textContent = t(id); });
   document.getElementById("calPrev").textContent = t("calPrev");
   document.getElementById("calNext").textContent = t("calNext");
   document.getElementById("btnDayNight").textContent = document.body.classList.contains("night") ? t("dayOn") : t("dayOff");
   document.getElementById("btnSound").textContent = soundOn ? t("soundOn") : t("soundOff");
-  document.querySelectorAll(".lang-switch button").forEach(function(b){
-    b.classList.toggle("active", b.dataset.lang === lang);
-  });
+  document.getElementById("shortsLbClose").textContent = t("shortsClose");
+  document.getElementById("shortsPrev").textContent = t("shortsPrev");
+  document.getElementById("shortsNext").textContent = t("shortsNext");
+  document.querySelectorAll(".lang-switch button").forEach(function(b){ b.classList.toggle("active", b.dataset.lang === lang); });
   try{ localStorage.setItem(LANG_KEY, lang); }catch(e){}
-  refreshTeaStatus();
-  renderCalendar();
-  updateM3Score();
-  updateMergeScore();
+  refreshTeaStatus(); renderCalendar(); updateM3Score(); updateMergeScore();
   if(!selectedDate){ document.getElementById("diaryText").textContent = t("diaryPlaceholder"); }
 }
-
-/* ============ Day/Night ============ */
 var isNight = false;
 function toggleDayNight(){
   isNight = !isNight;
@@ -464,8 +396,6 @@ function toggleDayNight(){
   document.getElementById("btnDayNight").textContent = isNight ? t("dayOn") : t("dayOff");
   drawBg();
 }
-
-/* ============ Sound (Web Audio) ============ */
 var soundOn = false;
 var audioCtx = null;
 function getAudioCtx(){
@@ -476,8 +406,7 @@ function getAudioCtx(){
 function playTone(freq, dur, vol){
   if(!soundOn) return;
   var ctx = getAudioCtx(); if(!ctx) return;
-  var osc = ctx.createOscillator();
-  var g = ctx.createGain();
+  var osc = ctx.createOscillator(); var g = ctx.createGain();
   osc.type = "sine"; osc.frequency.value = freq;
   var now = ctx.currentTime;
   g.gain.setValueAtTime(0.0001, now);
@@ -494,8 +423,6 @@ function toggleSound(){
   document.getElementById("btnSound").classList.toggle("active", soundOn);
   if(soundOn){ getAudioCtx(); playClick(); }
 }
-
-/* ============ Background canvas (stars / fireflies) ============ */
 var bgCanvas = document.getElementById("bgCanvas");
 var bgCtx = bgCanvas.getContext("2d");
 var bgParticles = [];
@@ -504,15 +431,7 @@ function initBg(){
   bgParticles = [];
   var count = isNight ? 80 : 40;
   for(var i=0;i<count;i++){
-    bgParticles.push({
-      x: Math.random()*bgCanvas.width,
-      y: Math.random()*bgCanvas.height,
-      r: Math.random()*2+0.5,
-      vx: (Math.random()-0.5)*0.3,
-      vy: (Math.random()-0.5)*0.3,
-      a: Math.random()*0.6+0.3,
-      phase: Math.random()*Math.PI*2
-    });
+    bgParticles.push({x:Math.random()*bgCanvas.width,y:Math.random()*bgCanvas.height,r:Math.random()*2+0.5,vx:(Math.random()-0.5)*0.3,vy:(Math.random()-0.5)*0.3,a:Math.random()*0.6+0.3,phase:Math.random()*Math.PI*2});
   }
 }
 function drawBg(){
@@ -520,138 +439,124 @@ function drawBg(){
   for(var i=0;i<bgParticles.length;i++){
     var p = bgParticles[i];
     p.x += p.vx; p.y += p.vy; p.phase += 0.02;
-    if(p.x < 0) p.x = bgCanvas.width;
-    if(p.x > bgCanvas.width) p.x = 0;
-    if(p.y < 0) p.y = bgCanvas.height;
-    if(p.y > bgCanvas.height) p.y = 0;
+    if(p.x<0)p.x=bgCanvas.width; if(p.x>bgCanvas.width)p.x=0;
+    if(p.y<0)p.y=bgCanvas.height; if(p.y>bgCanvas.height)p.y=0;
     var alpha = p.a * (0.6 + 0.4*Math.sin(p.phase));
-    bgCtx.beginPath();
-    bgCtx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+    bgCtx.beginPath(); bgCtx.arc(p.x,p.y,p.r,0,Math.PI*2);
     bgCtx.fillStyle = isNight ? "rgba(200,220,255,"+alpha+")" : "rgba(255,220,120,"+alpha+")";
     bgCtx.fill();
   }
   requestAnimationFrame(drawBg);
 }
-
-/* ============ Fireworks canvas ============ */
 var fwCanvas = document.getElementById("fwCanvas");
 var fwCtx = fwCanvas.getContext("2d");
 var fwParticles = [];
 function resizeFw(){ fwCanvas.width = fwCanvas.offsetWidth; fwCanvas.height = fwCanvas.offsetHeight; }
-function spawnFirework(x, y){
+function spawnFirework(x,y){
   var colors = ["#ff6b6b","#ffd166","#6bcb77","#4d96ff","#c77dff","#ffffff"];
   var color = colors[Math.floor(Math.random()*colors.length)];
   for(var i=0;i<40;i++){
-    var angle = Math.random()*Math.PI*2;
-    var speed = Math.random()*3+1;
-    fwParticles.push({
-      x:x, y:y,
-      vx: Math.cos(angle)*speed,
-      vy: Math.sin(angle)*speed,
-      life: 1, decay: 0.015 + Math.random()*0.01,
-      color: color, size: Math.random()*2+1,
-      isSnow: Math.random() < 0.3
-    });
+    var angle = Math.random()*Math.PI*2; var speed = Math.random()*3+1;
+    fwParticles.push({x:x,y:y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,life:1,decay:0.015+Math.random()*0.01,color:color,size:Math.random()*2+1,isSnow:Math.random()<0.3});
   }
-  playTone(400 + Math.random()*300, 0.3, 0.1);
+  playTone(400+Math.random()*300, 0.3, 0.1);
 }
 function drawFw(){
   fwCtx.fillStyle = "rgba(26,26,42,0.15)";
   fwCtx.fillRect(0,0,fwCanvas.width,fwCanvas.height);
   for(var i=fwParticles.length-1;i>=0;i--){
     var p = fwParticles[i];
-    p.x += p.vx; p.y += p.vy;
-    p.vy += p.isSnow ? 0.03 : 0.05;
-    p.vx *= 0.99; p.vy *= 0.99;
+    p.x += p.vx; p.y += p.vy; p.vy += p.isSnow ? 0.03 : 0.05; p.vx *= 0.99; p.vy *= 0.99;
     p.life -= p.decay;
     if(p.life <= 0){ fwParticles.splice(i,1); continue; }
-    fwCtx.globalAlpha = p.life;
-    fwCtx.fillStyle = p.color;
-    if(p.isSnow){
-      fwCtx.font = (p.size*4)+"px serif";
-      fwCtx.fillText("❄", p.x, p.y);
-    } else {
-      fwCtx.beginPath(); fwCtx.arc(p.x, p.y, p.size, 0, Math.PI*2); fwCtx.fill();
-    }
+    fwCtx.globalAlpha = p.life; fwCtx.fillStyle = p.color;
+    if(p.isSnow){ fwCtx.font = (p.size*4)+"px serif"; fwCtx.fillText("❄",p.x,p.y); }
+    else { fwCtx.beginPath(); fwCtx.arc(p.x,p.y,p.size,0,Math.PI*2); fwCtx.fill(); }
   }
   fwCtx.globalAlpha = 1;
   requestAnimationFrame(drawFw);
 }
-fwCanvas.addEventListener("click", function(e){
-  var rect = fwCanvas.getBoundingClientRect();
-  spawnFirework(e.clientX - rect.left, e.clientY - rect.top);
-});
-fwCanvas.addEventListener("touchstart", function(e){
-  var rect = fwCanvas.getBoundingClientRect();
-  var touch = e.touches[0];
-  spawnFirework(touch.clientX - rect.left, touch.clientY - rect.top);
-  e.preventDefault();
-});
-
-/* ============ Tea status ============ */
+fwCanvas.addEventListener("click", function(e){ var rect=fwCanvas.getBoundingClientRect(); spawnFirework(e.clientX-rect.left, e.clientY-rect.top); });
+fwCanvas.addEventListener("touchstart", function(e){ var rect=fwCanvas.getBoundingClientRect(); var touch=e.touches[0]; spawnFirework(touch.clientX-rect.left, touch.clientY-rect.top); e.preventDefault(); }, {passive:false});
 var teaSessions = [
   { start: 11*60, end: 13*60, nameIdx: 0 },
   { start: 18*60, end: 20*60+30, nameIdx: 1 },
   { start: 21*60+30, end: 23*60+30, nameIdx: 2 }
 ];
 function refreshTeaStatus(){
-  var now = new Date();
-  var cur = now.getHours()*60 + now.getMinutes();
-  var active = null;
-  var next = null;
-  for(var i=0;i<teaSessions.length;i++){
-    var s = teaSessions[i];
-    if(cur >= s.start && cur < s.end){ active = s; break; }
-  }
-  if(!active){
-    for(var j=0;j<teaSessions.length;j++){
-      if(cur < teaSessions[j].start){ next = teaSessions[j]; break; }
-    }
-    if(!next) next = teaSessions[0];
-  }
-  var dot = document.getElementById("teaDot");
-  var txt = document.getElementById("teaText");
-  var cd = document.getElementById("teaCountdown");
+  var now = new Date(); var cur = now.getHours()*60 + now.getMinutes();
+  var active = null; var next = null;
+  for(var i=0;i<teaSessions.length;i++){ var s=teaSessions[i]; if(cur>=s.start && cur<s.end){ active=s; break; } }
+  if(!active){ for(var j=0;j<teaSessions.length;j++){ if(cur<teaSessions[j].start){ next=teaSessions[j]; break; } } if(!next) next=teaSessions[0]; }
+  var dot = document.getElementById("teaDot"); var txt = document.getElementById("teaText"); var cd = document.getElementById("teaCountdown");
   var names = I18N[currentLang].teaNames || I18N.zh.teaNames;
-  if(active){
-    dot.classList.add("active");
-    txt.textContent = t("teaActive", {name: names[active.nameIdx]});
-    cd.textContent = "";
-  } else {
+  if(active){ dot.classList.add("active"); txt.textContent = t("teaActive",{name:names[active.nameIdx]}); cd.textContent = ""; }
+  else {
     dot.classList.remove("active");
-    txt.textContent = t("teaNext", {name: names[next.nameIdx], time: "..."});
-    var startMin = next.start;
-    var diff = startMin - cur;
-    if(diff < 0) diff += 24*60;
+    var diff = next.start - cur; if(diff < 0) diff += 24*60;
     var hh = Math.floor(diff/60), mm = diff%60, ss = 60 - now.getSeconds();
-    if(ss === 60){ ss = 0; mm += 1; }
-    if(mm >= 60){ mm -= 60; hh += 1; }
+    if(ss === 60){ ss = 0; mm += 1; } if(mm >= 60){ mm -= 60; hh += 1; }
+    txt.textContent = t("teaNext",{name:names[next.nameIdx], time:""});
     cd.textContent = (hh<10?"0":"")+hh+":"+(mm<10?"0":"")+mm+":"+(ss<10?"0":"")+ss;
   }
 }
+var SHORTS = [
+  { id: "FpjqhpQYaqE", title: "Official Short 1" },
+  { id: "jK9tMGyCxjM", title: "Official Short 2" },
+  { id: "91k2erfq9lw", title: "Official Short 3" }
+];
+var shortsIndex = 0;
+var shortsLightbox = document.getElementById("shortsLightbox");
+var shortsFrame = document.getElementById("shortsLbFrame");
+function buildShortsGrid(){
+  var grid = document.getElementById("shortsGrid"); grid.innerHTML = "";
+  SHORTS.forEach(function(s, i){
+    var item = document.createElement("div"); item.className = "shorts-item";
+    var img = document.createElement("img");
+    img.src = "https://img.youtube.com/vi/" + s.id + "/hqdefault.jpg";
+    img.alt = s.title; img.loading = "lazy";
+    var play = document.createElement("div"); play.className = "play-icon"; play.textContent = "▶";
+    item.appendChild(img); item.appendChild(play);
+    item.addEventListener("click", function(){ openShorts(i); });
+    grid.appendChild(item);
+  });
+}
+function openShorts(i){
+  shortsIndex = i;
+  shortsFrame.src = "https://www.youtube.com/embed/" + SHORTS[i].id + "?autoplay=1&rel=0";
+  shortsLightbox.classList.add("show");
+  playClick();
+}
+function closeShorts(){ shortsLightbox.classList.remove("show"); shortsFrame.src = ""; }
+document.getElementById("shortsLbClose").addEventListener("click", closeShorts);
+document.getElementById("shortsPrev").addEventListener("click", function(){ shortsIndex = (shortsIndex - 1 + SHORTS.length) % SHORTS.length; openShorts(shortsIndex); });
+document.getElementById("shortsNext").addEventListener("click", function(){ shortsIndex = (shortsIndex + 1) % SHORTS.length; openShorts(shortsIndex); });
+shortsLightbox.addEventListener("click", function(e){ if(e.target === shortsLightbox) closeShorts(); });
 
-/* ============ 5×5 Match-3 ============ */
 var m3Canvas = document.getElementById("m3Canvas");
 var m3Ctx = m3Canvas.getContext("2d");
-m3Canvas.width = 320; m3Canvas.height = 320;
+var M3_LOGICAL = 320;
+var dpr = Math.min(window.devicePixelRatio || 1, 2);
+m3Canvas.width = M3_LOGICAL * dpr;
+m3Canvas.height = M3_LOGICAL * dpr;
+m3Canvas.style.width = M3_LOGICAL + "px";
+m3Canvas.style.height = M3_LOGICAL + "px";
+m3Ctx.scale(dpr, dpr);
 var M3_SIZE = 5;
-var M3_CELL = 320 / M3_SIZE;
+var M3_CELL = M3_LOGICAL / M3_SIZE;
 var M3_EMOJI = ["🌿","🍄","🌸","💧","⭐"];
 var m3Board = [];
 var m3Score = 0;
 var m3Selected = null;
-var m3Dragging = false;
-var m3DragStart = null;
-function initM3(){
+var m3Pointer = { active:false, startR:-1, startC:-1, curX:0, curY:0 };
+var m3Busy = false;
+function m3Init(){
   m3Board = [];
   for(var r=0;r<M3_SIZE;r++){
     var row = [];
-    for(var c=0;c<M3_SIZE;c++){
-      row.push(Math.floor(Math.random()*M3_EMOJI.length));
-    }
+    for(var c=0;c<M3_SIZE;c++) row.push(Math.floor(Math.random()*M3_EMOJI.length));
     m3Board.push(row);
   }
-  // ensure no initial matches
   for(var r2=0;r2<M3_SIZE;r2++){
     for(var c2=0;c2<M3_SIZE;c2++){
       if(c2>=2 && m3Board[r2][c2]===m3Board[r2][c2-1] && m3Board[r2][c2]===m3Board[r2][c2-2]){
@@ -659,137 +564,102 @@ function initM3(){
       }
     }
   }
-  m3Score = 0; m3Selected = null;
-  drawM3();
-  updateM3Score();
+  m3Score = 0; m3Selected = null; m3Busy = false;
+  m3Draw(); m3UpdateScore();
 }
-function drawM3(){
-  m3Ctx.clearRect(0,0,320,320);
+function m3Draw(){
+  m3Ctx.clearRect(0,0,M3_LOGICAL,M3_LOGICAL);
   for(var r=0;r<M3_SIZE;r++){
     for(var c=0;c<M3_SIZE;c++){
       var x = c*M3_CELL, y = r*M3_CELL;
-      m3Ctx.fillStyle = m3Selected && m3Selected.r===r && m3Selected.c===c ? "rgba(122,184,106,0.4)" : "rgba(255,255,255,0.06)";
+      var isSel = m3Selected && m3Selected.r===r && m3Selected.c===c;
+      m3Ctx.fillStyle = isSel ? "rgba(122,184,106,0.4)" : "rgba(255,255,255,0.06)";
       m3Ctx.fillRect(x+1, y+1, M3_CELL-2, M3_CELL-2);
-      m3Ctx.font = "28px serif";
-      m3Ctx.textAlign = "center";
-      m3Ctx.textBaseline = "middle";
+      m3Ctx.font = "28px serif"; m3Ctx.textAlign = "center"; m3Ctx.textBaseline = "middle";
       m3Ctx.fillText(M3_EMOJI[m3Board[r][c]], x+M3_CELL/2, y+M3_CELL/2);
     }
   }
 }
-function updateM3Score(){ document.getElementById("m3Score").textContent = t("m3Score", {s: m3Score}); }
+function m3UpdateScore(){ document.getElementById("m3Score").textContent = t("m3Score",{s:m3Score}); }
 function m3FindMatches(){
-  var matched = [];
+  var matched = {};
   for(var r=0;r<M3_SIZE;r++){
     for(var c=0;c<M3_SIZE;c++){
       var v = m3Board[r][c];
-      if(c+2 < M3_SIZE && m3Board[r][c+1]===v && m3Board[r][c+2]===v){
-        for(var k=0;k<3;k++) if(matched.indexOf(r+","+(c+k)) === -1) matched.push(r+","+(c+k));
-      }
-      if(r+2 < M3_SIZE && m3Board[r+1][c]===v && m3Board[r+2][c]===v){
-        for(var k2=0;k2<3;k2++) if(matched.indexOf((r+k2)+","+c) === -1) matched.push((r+k2)+","+c);
-      }
+      if(c+2<M3_SIZE && m3Board[r][c+1]===v && m3Board[r][c+2]===v){ matched[r+","+c]=1; matched[r+","+(c+1)]=1; matched[r+","+(c+2)]=1; }
+      if(r+2<M3_SIZE && m3Board[r+1][c]===v && m3Board[r+2][c]===v){ matched[r+","+c]=1; matched[(r+1)+","+c]=1; matched[(r+2)+","+c]=1; }
     }
   }
-  return matched;
+  return Object.keys(matched);
 }
 function m3Resolve(){
   var matched = m3FindMatches();
-  if(matched.length === 0) return false;
-  matched.forEach(function(key){
-    var parts = key.split(",");
-    var r = parseInt(parts[0]), c = parseInt(parts[1]);
-    m3Board[r][c] = -1;
-  });
-  // drop
-  for(var c=0;c<M3_SIZE;c++){
-    var col = [];
-    for(var r=M3_SIZE-1;r>=0;r--){ if(m3Board[r][c] !== -1) col.push(m3Board[r][c]); }
-    while(col.length < M3_SIZE) col.push(Math.floor(Math.random()*M3_EMOJI.length));
-    for(var r2=M3_SIZE-1;r2>=0;r2--){ m3Board[r2][c] = col[M3_SIZE-1-r2]; }
-  }
+  if(matched.length === 0){ m3Busy = false; return; }
+  m3Busy = true;
+  matched.forEach(function(key){ var p = key.split(","); m3Board[parseInt(p[0])][parseInt(p[1])] = -1; });
   m3Score += matched.length * 10;
-  playMerge();
-  drawM3();
-  updateM3Score();
-  setTimeout(function(){ if(m3Resolve()){} }, 200);
-  return true;
+  m3Draw(); m3UpdateScore(); playMerge();
+  setTimeout(function(){
+    for(var c=0;c<M3_SIZE;c++){
+      var col = [];
+      for(var r=M3_SIZE-1;r>=0;r--){ if(m3Board[r][c] !== -1) col.push(m3Board[r][c]); }
+      while(col.length < M3_SIZE) col.push(Math.floor(Math.random()*M3_EMOJI.length));
+      for(var r2=M3_SIZE-1;r2>=0;r2--){ m3Board[r2][c] = col[M3_SIZE-1-r2]; }
+    }
+    m3Draw();
+    setTimeout(function(){ m3Resolve(); }, 150);
+  }, 200);
 }
-function m3Swap(r1,c1,r2,c2){
-  var tmp = m3Board[r1][c1];
-  m3Board[r1][c1] = m3Board[r2][c2];
-  m3Board[r2][c2] = tmp;
+function m3TrySwap(r1,c1,r2,c2){
+  if(m3Busy) return;
+  var tmp = m3Board[r1][c1]; m3Board[r1][c1] = m3Board[r2][c2]; m3Board[r2][c2] = tmp;
+  m3Draw();
   if(m3FindMatches().length === 0){
-    // revert
-    var tmp2 = m3Board[r1][c1];
-    m3Board[r1][c1] = m3Board[r2][c2];
-    m3Board[r2][c2] = tmp2;
-    drawM3();
-    return false;
+    setTimeout(function(){
+      var tmp2 = m3Board[r1][c1]; m3Board[r1][c1] = m3Board[r2][c2]; m3Board[r2][c2] = tmp2;
+      m3Draw();
+    }, 150);
+    return;
   }
   playClick();
-  drawM3();
-  m3Resolve();
-  return true;
+  setTimeout(function(){ m3Resolve(); }, 100);
 }
-m3Canvas.addEventListener("mousedown", function(e){
+function m3GetCell(clientX, clientY){
   var rect = m3Canvas.getBoundingClientRect();
-  var x = (e.clientX - rect.left) * (320/rect.width);
-  var y = (e.clientY - rect.top) * (320/rect.height);
-  var c = Math.floor(x/M3_CELL), r = Math.floor(y/M3_CELL);
-  if(r<0||r>=M3_SIZE||c<0||c>=M3_SIZE) return;
-  m3DragStart = {r:r,c:c};
-  m3Selected = {r:r,c:c};
-  drawM3();
+  var x = (clientX - rect.left) * (M3_LOGICAL / rect.width);
+  var y = (clientY - rect.top) * (M3_LOGICAL / rect.height);
+  var c = Math.floor(x / M3_CELL), r = Math.floor(y / M3_CELL);
+  if(r<0||r>=M3_SIZE||c<0||c>=M3_SIZE) return null;
+  return {r:r,c:c,x:x,y:y};
+}
+m3Canvas.addEventListener("pointerdown", function(e){
+  if(m3Busy) return;
+  var cell = m3GetCell(e.clientX, e.clientY);
+  if(!cell) return;
+  m3Pointer.active = true; m3Pointer.startR = cell.r; m3Pointer.startC = cell.c;
+  m3Pointer.curX = cell.x; m3Pointer.curY = cell.y;
+  m3Selected = {r:cell.r, c:cell.c};
+  m3Draw();
+  m3Canvas.setPointerCapture(e.pointerId);
 });
-m3Canvas.addEventListener("mousemove", function(e){
-  if(!m3DragStart) return;
+m3Canvas.addEventListener("pointermove", function(e){
+  if(!m3Pointer.active || m3Busy) return;
   var rect = m3Canvas.getBoundingClientRect();
-  var x = (e.clientX - rect.left) * (320/rect.width);
-  var y = (e.clientY - rect.top) * (320/rect.height);
-  var c = Math.floor(x/M3_CELL), r = Math.floor(y/M3_CELL);
-  if(r<0||r>=M3_SIZE||c<0||c>=M3_SIZE) return;
-  var dr = Math.abs(r - m3DragStart.r), dc = Math.abs(c - m3DragStart.c);
-  if(dr + dc === 1){
-    m3Swap(m3DragStart.r, m3DragStart.c, r, c);
-    m3DragStart = null;
-    m3Selected = null;
-    drawM3();
+  var x = (e.clientX - rect.left) * (M3_LOGICAL / rect.width);
+  var y = (e.clientY - rect.top) * (M3_LOGICAL / rect.height);
+  var dx = x - m3Pointer.curX; var dy = y - m3Pointer.curY;
+  var threshold = M3_CELL * 0.5;
+  if(Math.abs(dx) > threshold || Math.abs(dy) > threshold){
+    var dr = 0, dc = 0;
+    if(Math.abs(dx) > Math.abs(dy)){ dc = dx > 0 ? 1 : -1; } else { dr = dy > 0 ? 1 : -1; }
+    var r2 = m3Pointer.startR + dr; var c2 = m3Pointer.startC + dc;
+    if(r2>=0 && r2<M3_SIZE && c2>=0 && c2<M3_SIZE){ m3TrySwap(m3Pointer.startR, m3Pointer.startC, r2, c2); }
+    m3Pointer.active = false; m3Selected = null; m3Draw();
   }
 });
-m3Canvas.addEventListener("mouseup", function(){ m3DragStart = null; m3Selected = null; drawM3(); });
-m3Canvas.addEventListener("touchstart", function(e){
-  var touch = e.touches[0];
-  var rect = m3Canvas.getBoundingClientRect();
-  var x = (touch.clientX - rect.left) * (320/rect.width);
-  var y = (touch.clientY - rect.top) * (320/rect.height);
-  var c = Math.floor(x/M3_CELL), r = Math.floor(y/M3_CELL);
-  if(r<0||r>=M3_SIZE||c<0||c>=M3_SIZE) return;
-  m3DragStart = {r:r,c:c};
-  m3Selected = {r:r,c:c};
-  drawM3();
-  e.preventDefault();
-}, {passive:false});
-m3Canvas.addEventListener("touchmove", function(e){
-  if(!m3DragStart) return;
-  var touch = e.touches[0];
-  var rect = m3Canvas.getBoundingClientRect();
-  var x = (touch.clientX - rect.left) * (320/rect.width);
-  var y = (touch.clientY - rect.top) * (320/rect.height);
-  var c = Math.floor(x/M3_CELL), r = Math.floor(y/M3_CELL);
-  if(r<0||r>=M3_SIZE||c<0||c>=M3_SIZE) return;
-  var dr = Math.abs(r - m3DragStart.r), dc = Math.abs(c - m3DragStart.c);
-  if(dr + dc === 1){
-    m3Swap(m3DragStart.r, m3DragStart.c, r, c);
-    m3DragStart = null;
-    m3Selected = null;
-    drawM3();
-  }
-  e.preventDefault();
-}, {passive:false});
-m3Canvas.addEventListener("touchend", function(){ m3DragStart = null; m3Selected = null; drawM3(); });
+m3Canvas.addEventListener("pointerup", function(){ m3Pointer.active = false; m3Selected = null; m3Draw(); });
+m3Canvas.addEventListener("pointercancel", function(){ m3Pointer.active = false; m3Selected = null; m3Draw(); });
 
-/* ============ 4×4 Merge ============ */
 var mergeBoardEl = document.getElementById("mergeBoard");
 var MERGE_TIERS = ["🌱","🌿","🌸","🍄","🎄","👑"];
 var mergeBoard = [];
@@ -800,15 +670,8 @@ function initMerge(){
   var pool = [];
   for(var i=0;i<8;i++) pool.push(0);
   for(var j=0;j<8;j++) pool.push(1);
-  for(var s=pool.length-1;s>0;s--){
-    var r = Math.floor(Math.random()*(s+1));
-    var tmp = pool[s]; pool[s] = pool[r]; pool[r] = tmp;
-  }
-  mergeBoard = pool;
-  mergeSelected = -1;
-  renderMerge();
-  mergeCount = 0;
-  updateMergeScore();
+  for(var s=pool.length-1;s>0;s--){ var r = Math.floor(Math.random()*(s+1)); var tmp = pool[s]; pool[s] = pool[r]; pool[r] = tmp; }
+  mergeBoard = pool; mergeSelected = -1; renderMerge(); mergeCount = 0; updateMergeScore();
 }
 function renderMerge(){
   mergeBoardEl.innerHTML = "";
@@ -822,7 +685,7 @@ function renderMerge(){
     })(i);
   }
 }
-function updateMergeScore(){ document.getElementById("mergeScore").textContent = t("mergeScore", {s: mergeCount}); }
+function updateMergeScore(){ document.getElementById("mergeScore").textContent = t("mergeScore",{s:mergeCount}); }
 function onMergeClick(idx, cellEl){
   if(mergeBoard[idx] === null) return;
   if(mergeSelected === -1){ mergeSelected = idx; renderMerge(); return; }
@@ -830,28 +693,18 @@ function onMergeClick(idx, cellEl){
   var a = mergeSelected, b = idx;
   if(mergeBoard[a] === mergeBoard[b] && mergeBoard[a] < MERGE_TIERS.length-1){
     var newTier = mergeBoard[a] + 1;
-    mergeBoard[a] = newTier;
-    mergeBoard[b] = null;
-    mergeSelected = -1;
-    mergeCount++;
+    mergeBoard[a] = newTier; mergeBoard[b] = null; mergeSelected = -1; mergeCount++;
     playMerge();
     if(newTier === MERGE_TIERS.length-1){ showToast(t("toastMergeMax")); }
-    renderMerge();
-    updateMergeScore();
-    setTimeout(function(){ mergeBoard[b] = Math.random() < 0.5 ? 0 : 1; renderMerge(); }, 300);
-  } else {
-    mergeSelected = idx;
-    renderMerge();
-  }
+    renderMerge(); updateMergeScore();
+    setTimeout(function(){ mergeBoard[b] = Math.random()<0.5?0:1; renderMerge(); }, 300);
+  } else { mergeSelected = idx; renderMerge(); }
 }
 function showToast(msg){
   var el = document.getElementById("toast");
-  el.textContent = msg;
-  el.classList.add("show");
+  el.textContent = msg; el.classList.add("show");
   setTimeout(function(){ el.classList.remove("show"); }, 3000);
 }
-
-/* ============ Calendar ============ */
 var calDate = new Date();
 var selectedDate = null;
 var FESTIVALS = {
@@ -862,79 +715,46 @@ var FESTIVALS = {
 var VERSION_DAYS = { "11-24":"v1.0.12","11-29":"v1.0.13","11-30":"v1.0.14","12-5":"v1.0.15","12-7":"v1.0.16","12-9":"v1.0.18" };
 function renderCalendar(){
   var y = calDate.getFullYear(), m = calDate.getMonth();
-  document.getElementById("calMonth").textContent = t("calMonth", {y:y, m:m+1});
-  var grid = document.getElementById("calGrid");
-  grid.innerHTML = "";
+  document.getElementById("calMonth").textContent = t("calMonth",{y:y, m:m+1});
+  var grid = document.getElementById("calGrid"); grid.innerHTML = "";
   var dow = ["日","一","二","三","四","五","六"];
   if(currentLang === "en") dow = ["S","M","T","W","T","F","S"];
   if(currentLang === "ja") dow = ["日","月","火","水","木","金","土"];
-  dow.forEach(function(d){
-    var el = document.createElement("div");
-    el.className = "cal-dow"; el.textContent = d;
-    grid.appendChild(el);
-  });
-  var firstDay = new Date(y, m, 1).getDay();
-  var daysInMonth = new Date(y, m+1, 0).getDate();
-  for(var i=0;i<firstDay;i++){
-    var el = document.createElement("div");
-    el.className = "cal-day empty";
-    grid.appendChild(el);
-  }
+  dow.forEach(function(d){ var el=document.createElement("div"); el.className="cal-dow"; el.textContent=d; grid.appendChild(el); });
+  var firstDay = new Date(y,m,1).getDay();
+  var daysInMonth = new Date(y,m+1,0).getDate();
+  for(var i=0;i<firstDay;i++){ var el=document.createElement("div"); el.className="cal-day empty"; grid.appendChild(el); }
   var today = new Date();
-  for(var d=1; d<=daysInMonth; d++){
+  for(var d=1;d<=daysInMonth;d++){
     (function(day){
-      var el = document.createElement("div");
-      el.className = "cal-day";
-      el.textContent = day;
+      var el = document.createElement("div"); el.className = "cal-day"; el.textContent = day;
       var key = (m+1)+"-"+day;
       if(FESTIVALS[key]) el.classList.add("festival");
       if(today.getFullYear()===y && today.getMonth()===m && today.getDate()===day) el.classList.add("today");
-      el.addEventListener("click", function(){
-        selectedDate = {y:y, m:m+1, d:day};
-        showDiary(y, m+1, day);
-      });
+      el.addEventListener("click", function(){ selectedDate={y:y,m:m+1,d:day}; showDiary(y,m+1,day); });
       grid.appendChild(el);
     })(d);
   }
 }
-function showDiary(y, m, d){
+function showDiary(y,m,d){
   var key = m+"-"+d;
   var title = document.getElementById("diaryTitle");
   var text = document.getElementById("diaryText");
   var story = document.getElementById("diaryStory");
   title.textContent = t("diaryTitle") + " · " + y + "/" + m + "/" + d;
-  if(VERSION_DAYS[key]){
-    text.textContent = t("diaryVersion");
-    story.textContent = "";
-  } else if(FESTIVALS[key]){
-    text.textContent = t("diaryFestival", {name: FESTIVALS[key]});
-    story.textContent = "";
-  } else {
-    text.textContent = t("diaryNormal");
-    story.textContent = t("diaryNormalStory");
-  }
+  if(VERSION_DAYS[key]){ text.textContent = t("diaryVersion"); story.textContent = ""; }
+  else if(FESTIVALS[key]){ text.textContent = t("diaryFestival",{name:FESTIVALS[key]}); story.textContent = ""; }
+  else { text.textContent = t("diaryNormal"); story.textContent = t("diaryNormalStory"); }
 }
-document.getElementById("calPrev").addEventListener("click", function(){
-  calDate.setMonth(calDate.getMonth()-1); renderCalendar(); playClick();
-});
-document.getElementById("calNext").addEventListener("click", function(){
-  calDate.setMonth(calDate.getMonth()+1); renderCalendar(); playClick();
-});
-
-/* ============ Init ============ */
-document.querySelectorAll(".lang-switch button").forEach(function(b){
-  b.addEventListener("click", function(){ applyLang(b.dataset.lang); playClick(); });
-});
+document.getElementById("calPrev").addEventListener("click", function(){ calDate.setMonth(calDate.getMonth()-1); renderCalendar(); playClick(); });
+document.getElementById("calNext").addEventListener("click", function(){ calDate.setMonth(calDate.getMonth()+1); renderCalendar(); playClick(); });
+document.querySelectorAll(".lang-switch button").forEach(function(b){ b.addEventListener("click", function(){ applyLang(b.dataset.lang); playClick(); }); });
 document.getElementById("btnDayNight").addEventListener("click", toggleDayNight);
 document.getElementById("btnSound").addEventListener("click", toggleSound);
-
 window.addEventListener("resize", function(){ resizeBg(); resizeFw(); initBg(); });
-
 (function boot(){
-  resizeBg(); resizeFw(); initBg(); drawBg();
-  drawFw();
-  initM3();
-  initMerge();
+  resizeBg(); resizeFw(); initBg(); drawBg(); drawFw();
+  m3Init(); initMerge(); buildShortsGrid();
   var saved = null;
   try{ saved = localStorage.getItem(LANG_KEY); }catch(e){}
   if(!saved){
@@ -944,12 +764,9 @@ window.addEventListener("resize", function(){ resizeBg(); resizeFw(); initBg(); 
     else saved = "zh";
   }
   applyLang(saved);
-  renderCalendar();
-  refreshTeaStatus();
+  renderCalendar(); refreshTeaStatus();
   setInterval(refreshTeaStatus, 1000);
-  setInterval(function(){
-    if(!selectedDate){ document.getElementById("diaryText").textContent = t("diaryPlaceholder"); }
-  }, 5000);
+  setInterval(function(){ if(!selectedDate){ document.getElementById("diaryText").textContent = t("diaryPlaceholder"); } }, 5000);
 })();
 </script>
 </body>
