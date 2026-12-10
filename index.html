@@ -188,6 +188,14 @@ body.festival-lunar::after{border-color:#ff6060;animation:frameGlow 2s infinite}
 }
 .fest-preview button:hover{background:var(--gold);color:#fff;border-color:var(--gold)}
 .fest-preview button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.cal-capsule{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--card);border:1px solid var(--card-border);
+  padding:8px 16px;border-radius:999px;font-size:13px;font-weight:600;
+  color:var(--text);margin:8px 0;box-shadow:var(--shadow);
+}
+.cal-capsule.active{background:linear-gradient(135deg,var(--gold),#c08010);color:#fff;border-color:var(--gold)}
+.cal-capsule .cap-sub{font-size:12px;opacity:0.85;font-weight:500}
 </style>
 </head>
 <body>
@@ -210,6 +218,10 @@ body.festival-lunar::after{border-color:#ff6060;animation:frameGlow 2s infinite}
       </div>
       <button id="btnDayNight">開燈</button>
       <button id="btnSound">靜音</button>
+      <div class="cal-capsule" id="calCapsule">
+       <span id="capsuleDate">📅</span>
+       <span id="capsuleFest"></span>
+      </div>
     </div>
   </div>
 
@@ -618,6 +630,10 @@ function detectTodayFestival(){
     if(lunarKey.indexOf("-3-28") !== -1 || lunarKey.indexOf("-3-2") !== -1) return "easter";
     if(lunarKey.indexOf("-10-31") !== -1) return "halloween";
   }
+  var easter = EASTER_DATES[y];
+  if(easter && m === easter[0] && Math.abs(d - easter[1]) <= 1){
+    return "easter";
+  }
   // 農曆節日
   if(LUNAR_EVENTS[lunarKey]){
     if(lunarKey.indexOf("-2-17") !== -1 || lunarKey.indexOf("-2-6") !== -1) return "lunar";
@@ -691,13 +707,65 @@ function buildFestPreview(){
     wrap.appendChild(btn);
   });
 }
+function refreshCapsule(){
+  var dateEl = document.getElementById("capsuleDate");
+  var festEl = document.getElementById("capsuleFest");
+  var capEl = document.getElementById("calCapsule");
+  if(!dateEl || !festEl) return;
+  var now = new Date();
+  var y = now.getFullYear(), m = now.getMonth()+1, d = now.getDate();
+  var dow = ["日","一","二","三","四","五","六"][now.getDay()];
+  dateEl.textContent = "📅 " + y + "年" + m + "月" + d + "日（" + dow + "）";
+  if(TODAY_FESTIVAL !== "none"){
+    var festNames = {christmas:"🎄 聖誕節",newyear:"🎆 元旦",lunar:"🧧 農曆新年",valentine:"💝 情人節",easter:"🐣 復活節",halloween:"🎃 萬聖節"};
+    festEl.textContent = "🎉 特別日子進行中：" + (festNames[TODAY_FESTIVAL] || TODAY_FESTIVAL);
+    festEl.className = "cap-sub";
+    capEl.classList.add("active");
+    return;
+  }
+  var nextFest = null, nextDays = 9999;
+  var allFests = [];
+  var lunarArr = Object.keys(LUNAR_EVENTS);
+  for(var i=0;i<lunarArr.length;i++){
+    var parts = lunarArr[i].split("-");
+    var fy = parseInt(parts[0]), fm = parseInt(parts[1]), fd = parseInt(parts[2]);
+    var dt = new Date(fy, fm-1, fd);
+    if(dt >= new Date(y,m-1,d)){
+      var diff = Math.ceil((dt - new Date(y,m-1,d)) / 86400000);
+      if(diff < nextDays){ nextDays = diff; nextFest = {name: LUNAR_EVENTS[lunarArr[i]], days: diff}; }
+    }
+  }
+  var gameArr = Object.keys(GAME_FESTIVALS);
+  for(var j=0;j<gameArr.length;j++){
+    var p2 = gameArr[j].split("-");
+    var gy = parseInt(p2[0]), gm = parseInt(p2[1]), gd = parseInt(p2[2]);
+    var dt2 = new Date(gy, gm-1, gd);
+    if(dt2 >= new Date(y,m-1,d)){
+      var diff2 = Math.ceil((dt2 - new Date(y,m-1,d)) / 86400000);
+      if(diff2 < nextDays){ nextDays = diff2; nextFest = {name: GAME_FESTIVALS[gameArr[j]], days: diff2}; }
+    }
+  }
+  if(nextFest){
+    festEl.textContent = "⏳ 距離下一個特別日子【" + nextFest.name + "】還有 " + nextFest.days + " 天";
+    festEl.className = "cap-sub";
+    capEl.classList.remove("active");
+  } else {
+    festEl.textContent = "";
+    capEl.classList.remove("active");
+  }
+}
 function openShorts(i){
   shortsIndex = i;
   shortsFrame.src = "https://www.youtube.com/embed/" + SHORTS[i].id + "?autoplay=1&rel=0";
+  if(bgmTimer){ clearInterval(bgmTimer); bgmTimer = null; }
   shortsLightbox.classList.add("show");
   playClick();
 }
-function closeShorts(){ shortsLightbox.classList.remove("show"); shortsFrame.src = ""; }
+function closeShorts(){ shortsLightbox.classList.remove("show"); shortsFrame.src = ""; 
+    if(soundOn && TODAY_FESTIVAL !== "none"){
+    setTimeout(function(){ playFestivalBgm(TODAY_FESTIVAL); }, 300);
+ }
+}
 document.getElementById("shortsLbClose").addEventListener("click", closeShorts);
 document.getElementById("shortsPrev").addEventListener("click", function(){ shortsIndex = (shortsIndex - 1 + SHORTS.length) % SHORTS.length; openShorts(shortsIndex); });
 document.getElementById("shortsNext").addEventListener("click", function(){ shortsIndex = (shortsIndex + 1) % SHORTS.length; openShorts(shortsIndex); });
@@ -890,6 +958,13 @@ var LUNAR_EVENTS = {
   "2027-6-9":"端午節","2027-8-4":"七夕","2027-9-15":"中秋節",
   "2027-10-8":"重陽節","2027-12-22":"冬至"
 };
+var EASTER_DATES = {
+  2026:[4,5], 2027:[3,28], 2028:[4,16], 2029:[4,1], 2030:[4,21],
+  2031:[4,13], 2032:[3,28], 2033:[4,17], 2034:[4,9], 2035:[3,25],
+  2036:[4,13], 2037:[4,5], 2038:[4,25], 2039:[4,10], 2040:[4,1],
+  2041:[4,21], 2042:[4,6], 2043:[3,29], 2044:[4,17], 2045:[4,9],
+  2046:[3,25], 2047:[4,14], 2048:[4,5]
+};
 var GAME_FESTIVALS = {
   "2026-12-25":"🎄 聖誕節限定","2027-1-1":"🎆 元旦限定",
   "2027-2-14":"💝 情人節限定","2027-3-28":"🐣 復活節限定",
@@ -922,6 +997,11 @@ function renderCalendar(){
       }
       if(FESTIVALS[key]) el.classList.add("festival");
       if(LUNAR_EVENTS[lunarKey]) el.classList.add("lunar");
+      var e = EASTER_DATES[y];
+      if(e && (m+1) === e[0] && day === e[1]){
+        el.classList.add("lunar");
+        el.innerHTML += '<span class="cal-tag" style="color:#c08020">復活節</span>';
+      }
       if(GAME_FESTIVALS[lunarKey]) el.classList.add("festival");
       if(today.getFullYear()===y && today.getMonth()===m && today.getDate()===day) el.classList.add("today");
       el.addEventListener("click", function(){ selectedDate={y:y,m:m+1,d:day}; showDiary(y,m+1,day); });
@@ -970,6 +1050,9 @@ m3Init(); initMerge(); buildShortsGrid();
   applyLang(saved);
   applyTodayFestival();
   buildFestPreview();
+  if(typeof refreshCapsule === "function") refreshCapsule();
+  refreshCapsule();
+  setInterval(refreshCapsule, 60000);
   if(TODAY_FESTIVAL !== "none") setTimeout(function(){ playFestivalBgm(TODAY_FESTIVAL); }, 500);
   drawBg();
   renderCalendar(); refreshTeaStatus();
