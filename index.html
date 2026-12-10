@@ -477,25 +477,118 @@ function toggleSound(){
   soundOn = !soundOn;
   document.getElementById("btnSound").textContent = soundOn ? t("soundOn") : t("soundOff");
   document.getElementById("btnSound").classList.toggle("active", soundOn);
-  if(soundOn){ getAudioCtx(); playClick(); }
+  if(soundOn){
+    getAudioCtx();
+    playClick();
+  if(TODAY_FESTIVAL !== "none") playFestivalBgm(TODAY_FESTIVAL);
+  } else {
+    stopFestivalBgm();
+  }
 }
 var bgmTimer = null;
 var bgmPlaying = false;
 var BGM_NOTES = {
-  none: [261.63, 293.66, 329.63, 392.00, 440.00],
-  christmas: [523.25, 523.25, 523.25, 659.25, 783.99, 1046.50],
-  newyear: [392.00, 523.25, 659.25, 783.99, 1046.50],
-  lunar: [392.00, 440.00, 523.25, 659.25, 783.99],
-  valentine: [523.25, 659.25, 783.99, 1046.50],
-  easter: [659.25, 783.99, 1046.50, 1318.51],
-  halloween: [440.00, 523.25, 622.25, 783.99]
+  none: [261.63, 293.66, 329.63, 392.00, 440.00, 523.25],
+  christmas: [523.25, 523.25, 523.25, 659.25, 783.99, 1046.50, 783.99, 659.25],
+  newyear: [392.00, 523.25, 659.25, 783.99, 1046.50, 783.99, 659.25, 523.25],
+  lunar: [392.00, 440.00, 523.25, 659.25, 783.99, 659.25, 523.25, 440.00],
+  valentine: [523.25, 659.25, 783.99, 1046.50, 783.99, 659.25, 587.33, 523.25],
+  easter: [659.25, 783.99, 1046.50, 1318.51, 1046.50, 783.99, 659.25, 523.25],
+  halloween: [440.00, 523.25, 622.25, 783.99, 622.25, 523.25, 440.00, 392.00]
 };
-function playFestivalBgm(fest){
-  if(bgmTimer){ clearInterval(bgmTimer); bgmTimer = null; }
-  if(!soundOn || fest === "none"){
-    if(fest === "none") bgmPlaying = false;
-    return;
+var bgmCtx = null;
+var bgmMaster = null;
+var bgmDelay = null;
+var bgmFeedback = null;
+var bgmScheduler = null;
+var bgmNextTime = 0;
+var bgmStep = 0;
+var bgmPlaying = false;
+var BGM_VOLUME = 0.18;
+
+function bgmSetup(){
+  if(bgmMaster) return;
+  var ctx = getAudioCtx(); if(!ctx) return;
+  bgmCtx = ctx;
+  bgmMaster = ctx.createGain();
+  bgmMaster.gain.value = 0;
+  bgmMaster.connect(ctx.destination);
+  bgmDelay = ctx.createDelay(1.0);
+  bgmDelay.delayTime.value = 0.32;
+  bgmFeedback = ctx.createGain();
+  bgmFeedback.gain.value = 0.28;
+  var send = ctx.createGain(); send.gain.value = 0.35;
+  var wet = ctx.createGain(); wet.gain.value = 0.45;
+  bgmMaster.connect(bgmDelay);
+  bgmDelay.connect(bgmFeedback);
+  bgmFeedback.connect(bgmDelay);
+  bgmDelay.connect(wet);
+  wet.connect(ctx.destination);
+}
+
+function bgmPlayNote(freq, startTime, dur, vel){
+  if(!bgmCtx || !bgmMaster) return;
+  var osc = bgmCtx.createOscillator();
+  var osc2 = bgmCtx.createOscillator();
+  var g = bgmCtx.createGain();
+  var g2 = bgmCtx.createGain();
+  osc.type = "sine"; osc2.type = "triangle";
+  osc.frequency.value = freq;
+  osc2.frequency.value = freq * 2.0;
+  var attack = 0.008;
+  var decay = Math.max(0.4, dur * 1.6);
+  g.gain.setValueAtTime(0.0001, startTime);
+  g.gain.exponentialRampToValueAtTime(Math.max(0.0001, vel * 0.55), startTime + attack);
+  g.gain.exponentialRampToValueAtTime(0.0001, startTime + attack + decay);
+  g2.gain.setValueAtTime(0.0001, startTime);
+  g2.gain.exponentialRampToValueAtTime(Math.max(0.0001, vel * 0.12), startTime + attack);
+  g2.gain.exponentialRampToValueAtTime(0.0001, startTime + attack + decay * 0.7);
+  osc.connect(g); g.connect(bgmMaster);
+  osc2.connect(g2); g2.connect(bgmMaster);
+  osc.start(startTime); osc2.start(startTime);
+  osc.stop(startTime + attack + decay + 0.05);
+  osc2.stop(startTime + attack + decay + 0.05);
+}
+
+function bgmSchedule(){
+  if(!bgmCtx) return;
+  var notes = BGM_NOTES[TODAY_FESTIVAL] || BGM_NOTES.none;
+  var lookahead = 0.6;
+  while(bgmNextTime < bgmCtx.currentTime + lookahead){
+    var note = notes[bgmStep % notes.length];
+    bgmPlayNote(note, bgmNextTime, 0.45, 0.85);
+    bgmNextTime += 0.5;
+    bgmStep++;
   }
+}
+
+function playFestivalBgm(fest){
+  if(bgmScheduler){ clearInterval(bgmScheduler); bgmScheduler = null; }
+  bgmPlaying = false;
+  if(!soundOn) return;
+  bgmSetup();
+  if(!bgmCtx) return;
+  var ctx = getAudioCtx();
+  if(ctx.state === "suspended") ctx.resume();
+  bgmNextTime = ctx.currentTime + 0.1;
+  bgmStep = 0;
+  bgmPlaying = true;
+  bgmMaster.gain.cancelScheduledValues(ctx.currentTime);
+  bgmMaster.gain.setValueAtTime(bgmMaster.gain.value, ctx.currentTime);
+  bgmMaster.gain.linearRampToValueAtTime(BGM_VOLUME, ctx.currentTime + 1.2);
+  bgmScheduler = setInterval(bgmSchedule, 120);
+  bgmSchedule();
+}
+
+function stopFestivalBgm(){
+  if(bgmScheduler){ clearInterval(bgmScheduler); bgmScheduler = null; }
+  bgmPlaying = false;
+  if(bgmMaster && bgmCtx){
+    bgmMaster.gain.cancelScheduledValues(bgmCtx.currentTime);
+    bgmMaster.gain.setValueAtTime(bgmMaster.gain.value, bgmCtx.currentTime);
+    bgmMaster.gain.linearRampToValueAtTime(0, bgmCtx.currentTime + 0.5);
+  }
+}
   bgmPlaying = true;
   var notes = BGM_NOTES[fest] || BGM_NOTES.none;
   var idx = 0;
@@ -757,7 +850,7 @@ function refreshCapsule(){
 function openShorts(i){
   shortsIndex = i;
   shortsFrame.src = "https://www.youtube.com/embed/" + SHORTS[i].id + "?autoplay=1&rel=0";
-  if(bgmTimer){ clearInterval(bgmTimer); bgmTimer = null; }
+  stopFestivalBgm();
   shortsLightbox.classList.add("show");
   playClick();
 }
@@ -958,6 +1051,18 @@ var LUNAR_EVENTS = {
   "2027-6-9":"端午節","2027-8-4":"七夕","2027-9-15":"中秋節",
   "2027-10-8":"重陽節","2027-12-22":"冬至"
 };
+var LUNAR_NEW_YEAR_RAW = {
+  2026:[2,17],2027:[2,6],2028:[1,26],2029:[2,13],2030:[2,3],
+  2031:[1,23],2032:[2,11],2033:[1,31],2034:[2,19],2035:[2,8],
+  2036:[1,28],2037:[2,15],2038:[2,4],2039:[1,24],2040:[2,12],
+  2041:[2,1],2042:[1,22],2043:[2,10],2044:[1,30],2045:[2,17],
+  2046:[2,6],2047:[1,26],2048:[2,14]
+};
+var LUNAR_EVENTS = {};
+for(var _ly in LUNAR_NEW_YEAR_RAW){
+  var _m = LUNAR_NEW_YEAR_RAW[_ly];
+  LUNAR_EVENTS[_ly+"-"+_m[0]+"-"+_m[1]] = "農曆新年";
+}
 var EASTER_DATES = {
   2026:[4,5], 2027:[3,28], 2028:[4,16], 2029:[4,1], 2030:[4,21],
   2031:[4,13], 2032:[3,28], 2033:[4,17], 2034:[4,9], 2035:[3,25],
