@@ -445,7 +445,7 @@ function applyLang(lang){
   if(typeof updateM3Score === "function") updateM3Score();
   if(typeof updateMergeScore === "function") updateMergeScore();
   if(!selectedDate){ document.getElementById("diaryText").textContent = t("diaryPlaceholder"); 
-  if(typeof buildFestPreview === "function") buildFestPreview();}
+  if(selectedDate){ showDiary(selectedDate.y, selectedDate.m, selectedDate.d); }
 }
 var isNight = false;
 function toggleDayNight(){
