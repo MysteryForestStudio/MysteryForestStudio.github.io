@@ -95,7 +95,7 @@ body.night .brand-icon{box-shadow:0 0 24px rgba(120,160,255,0.6);filter:brightne
 .tea-countdown{font-size:13px;color:var(--text-dim);font-variant-numeric:tabular-nums}
 .demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 @media(max-width:700px){.demo-grid{grid-template-columns:1fr}}
-#m3Canvas{width:320px;height:320px;touch-action:none;border-radius:14px;background:#1a2a1a;display:block;margin:0 auto;cursor:pointer}
+#m3Canvas{width:320px;height:320px;touch-action:none;border-radius:14px;background:#2a4a2a;display:block;margin:0 auto;cursor:pointer;box-shadow:0 0 20px rgba(122,184,106,0.3)}
 .merge-board{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:320px;margin:0 auto}
 .merge-cell{
   aspect-ratio:1;background:rgba(255,255,255,0.1);border-radius:10px;
@@ -926,10 +926,17 @@ function m3Draw(){
     for(var c=0;c<M3_SIZE;c++){
       var x = c*M3_CELL, y = r*M3_CELL;
       var isSel = m3Selected && m3Selected.r===r && m3Selected.c===c;
-      m3Ctx.fillStyle = isSel ? "rgba(122,184,106,0.4)" : "rgba(255,255,255,0.06)";
+      m3Ctx.fillStyle = isSel ? "rgba(122,184,106,0.6)" : "rgba(255,255,255,0.18)";
       m3Ctx.fillRect(x+1, y+1, M3_CELL-2, M3_CELL-2);
+      m3Ctx.strokeStyle = "rgba(122,184,106,0.3)";
+      m3Ctx.lineWidth = 1;
+      m3Ctx.strokeRect(x+1, y+1, M3_CELL-2, M3_CELL-2);
       m3Ctx.font = "28px serif"; m3Ctx.textAlign = "center"; m3Ctx.textBaseline = "middle";
+      m3Ctx.shadowColor = "rgba(0,0,0,0.4)";
+      m3Ctx.shadowBlur = 4;
       m3Ctx.fillText(M3_EMOJI[m3Board[r][c]], x+M3_CELL/2, y+M3_CELL/2);
+      m3Ctx.shadowColor = "transparent";
+      m3Ctx.shadowBlur = 0;
     }
   }
 }
