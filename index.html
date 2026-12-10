@@ -479,7 +479,7 @@ function drawBg(){
     if(p.y<0)p.y=bgCanvas.height; if(p.y>bgCanvas.height)p.y=0;
     var alpha = p.a * (0.6 + 0.4*Math.sin(p.phase));
     if(fest.emoji && p.isFest){
-      bgCtx.font = (p.r * 6) + "px serif";
+      bgCtx.font = Math.max(14, p.r * 8) + "px serif";
       bgCtx.textAlign = "center";
       bgCtx.textBaseline = "middle";
       bgCtx.globalAlpha = alpha;
@@ -593,7 +593,6 @@ function applyTodayFestival(){
     document.body.classList.add("festival-" + TODAY_FESTIVAL);
   }
   initBg(); // 重新初始化粒子（顏色會變）
-  drawBg();
 }
 var SHORTS = [
   { id: "FpjqhpQYaqE", title: "Official Short 1" },
@@ -882,7 +881,7 @@ document.getElementById("btnDayNight").addEventListener("click", toggleDayNight)
 document.getElementById("btnSound").addEventListener("click", toggleSound);
 window.addEventListener("resize", function(){ resizeBg(); resizeFw(); initBg(); }); 
 (function boot(){
-resizeBg(); resizeFw(); initBg(); drawBg(); drawFw();
+resizeBg(); resizeFw(); initBg(); drawFw();
 m3Init(); initMerge(); buildShortsGrid();
   var saved = null;
   try{ saved = localStorage.getItem(LANG_KEY); }catch(e){}
@@ -894,6 +893,7 @@ m3Init(); initMerge(); buildShortsGrid();
   }
   applyLang(saved);
   applyTodayFestival();
+  drawBg();
   renderCalendar(); refreshTeaStatus();
   setInterval(refreshTeaStatus, 1000);
   setInterval(function(){ if(!selectedDate){ document.getElementById("diaryText").textContent = t("diaryPlaceholder"); } }, 5000);
