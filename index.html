@@ -471,8 +471,8 @@ function playTone(freq, dur, vol){
   osc.connect(g); g.connect(ctx.destination);
   osc.start(now); osc.stop(now + dur + 0.05);
 }
-function playClick(){ playTone(660, 0.12, 0.12); }
-function playMerge(){ playTone(520, 0.15, 0.15); setTimeout(function(){ playTone(780, 0.15, 0.12); }, 100); }
+function playClick(){ playTone(660, 0.12, 0.22); }
+function playMerge(){ playTone(520, 0.15, 0.25); setTimeout(function(){ playTone(780, 0.15, 0.22); }, 100); }
 function toggleSound(){
   soundOn = !soundOn;
   document.getElementById("btnSound").textContent = soundOn ? t("soundOn") : t("soundOff");
@@ -501,7 +501,7 @@ function playFestivalBgm(fest){
   var idx = 0;
   bgmTimer = setInterval(function(){
     if(!soundOn){ return; }
-    playTone(notes[idx % notes.length], 0.4, 0.08);
+    playTone(notes[idx % notes.length], 0.5, 0.18);
     idx++;
   }, 500);
 }
