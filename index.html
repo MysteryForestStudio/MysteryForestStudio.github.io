@@ -156,6 +156,19 @@ footer a:hover{color:var(--gold)}
 body.night .cal-tag{color:#ffb080}
 .cal-day.lunar .cal-tag{color:#3080c0}
 body.night .cal-day.lunar .cal-tag{color:#80c0ff}
+/* 節日背景微調 */
+body.festival-christmas{--bg1:#ffe8e0;--bg2:#ffd4c0;--bg3:#e8a080;--accent:#c03030;--gold:#d4a017}
+body.night.festival-christmas{--bg1:#1a0a0a;--bg2:#2a1010;--bg3:#3a1818;--accent:#ff6060}
+body.festival-halloween{--bg1:#e8d8f0;--bg2:#d0b8e0;--bg3:#a880c0;--accent:#6a2080;--gold:#ff8020}
+body.night.festival-halloween{--bg1:#1a0a2a;--bg2:#2a1038;--bg3:#3a1848;--accent:#c060ff}
+body.festival-valentine{--bg1:#ffe8f0;--bg2:#ffd0e0;--bg3:#e8a0c0;--accent:#c03060;--gold:#ff6090}
+body.night.festival-valentine{--bg1:#2a0a1a;--bg2:#3a1028;--bg3:#4a1838;--accent:#ff80b0}
+body.festival-easter{--bg1:#f0f8e8;--bg2:#d8f0c0;--bg3:#a8d880;--accent:#4a8a30;--gold:#f0c060}
+body.night.festival-easter{--bg1:#0a1a0a;--bg2:#102a10;--bg3:#183a18;--accent:#80d060}
+body.festival-newyear{--bg1:#ffe8d8;--bg2:#ffd0b0;--bg3:#e8a080;--accent:#c03020;--gold:#ffd166}
+body.night.festival-newyear{--bg1:#1a0a0a;--bg2:#2a1010;--bg3:#3a1818;--accent:#ff7060}
+body.festival-lunar{--bg1:#ffe8e0;--bg2:#ffd0b8;--bg3:#e8a080;--accent:#c03030;--gold:#ffd166}
+body.night.festival-lunar{--bg1:#1a0a0a;--bg2:#2a1010;--bg3:#3a1818;--accent:#ff6060}
 </style>
 </head>
 <body>
@@ -437,22 +450,45 @@ var bgParticles = [];
 function resizeBg(){ bgCanvas.width = window.innerWidth; bgCanvas.height = window.innerHeight; }
 function initBg(){
   bgParticles = [];
+  var fest = FESTIVAL_PARTICLES[TODAY_FESTIVAL] || FESTIVAL_PARTICLES.none;
+  var hasEmoji = !!fest.emoji;
   var count = isNight ? 80 : 40;
   for(var i=0;i<count;i++){
-    bgParticles.push({x:Math.random()*bgCanvas.width,y:Math.random()*bgCanvas.height,r:Math.random()*2+0.5,vx:(Math.random()-0.5)*0.3,vy:(Math.random()-0.5)*0.3,a:Math.random()*0.6+0.3,phase:Math.random()*Math.PI*2});
+    var isFest = hasEmoji && Math.random() < 0.4;
+    bgParticles.push({
+      x:Math.random()*bgCanvas.width,
+      y:Math.random()*bgCanvas.height,
+      r: isFest ? Math.random()*1.5+1.5 : Math.random()*2+0.5,
+      vx:(Math.random()-0.5)*0.3,
+      vy: isFest ? Math.random()*0.4+0.2 : (Math.random()-0.5)*0.3,
+      a:Math.random()*0.6+0.3,
+      phase:Math.random()*Math.PI*2,
+      isFest: isFest
+    });
   }
 }
 function drawBg(){
   bgCtx.clearRect(0,0,bgCanvas.width,bgCanvas.height);
+  var fest = FESTIVAL_PARTICLES[TODAY_FESTIVAL] || FESTIVAL_PARTICLES.none;
   for(var i=0;i<bgParticles.length;i++){
     var p = bgParticles[i];
     p.x += p.vx; p.y += p.vy; p.phase += 0.02;
     if(p.x<0)p.x=bgCanvas.width; if(p.x>bgCanvas.width)p.x=0;
     if(p.y<0)p.y=bgCanvas.height; if(p.y>bgCanvas.height)p.y=0;
     var alpha = p.a * (0.6 + 0.4*Math.sin(p.phase));
-    bgCtx.beginPath(); bgCtx.arc(p.x,p.y,p.r,0,Math.PI*2);
-    bgCtx.fillStyle = isNight ? "rgba(200,220,255,"+alpha+")" : "rgba(255,220,120,"+alpha+")";
-    bgCtx.fill();
+    if(fest.emoji && p.isFest){
+      bgCtx.font = (p.r * 6) + "px serif";
+      bgCtx.textAlign = "center";
+      bgCtx.textBaseline = "middle";
+      bgCtx.globalAlpha = alpha;
+      bgCtx.fillText(fest.emoji, p.x, p.y);
+      bgCtx.globalAlpha = 1;
+    } else {
+      bgCtx.beginPath(); bgCtx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      var colorPrefix = isNight ? (fest.colors[1] || "rgba(200,220,255,") : (fest.colors[0] || "rgba(255,220,120,");
+      bgCtx.fillStyle = colorPrefix + alpha + ")";
+      bgCtx.fill();
+    }
   }
   requestAnimationFrame(drawBg);
 }
@@ -507,6 +543,55 @@ function refreshTeaStatus(){
     txt.textContent = t("teaNext",{name:names[next.nameIdx], time:""});
     cd.textContent = (hh<10?"0":"")+hh+":"+(mm<10?"0":"")+mm+":"+(ss<10?"0":"")+ss;
   }
+}
+var TODAY_FESTIVAL = "none";
+var FESTIVAL_PARTICLES = {
+  none: { emoji: null, colors: ["rgba(255,220,120,", "rgba(200,220,255,"] },
+  christmas: { emoji: "❄", colors: ["rgba(255,255,255,", "rgba(255,200,200,"] },
+  halloween: { emoji: "🎃", colors: ["rgba(255,140,0,", "rgba(160,80,255,"] },
+  valentine: { emoji: "💖", colors: ["rgba(255,120,180,", "rgba(255,180,220,"] },
+  easter: { emoji: "🌸", colors: ["rgba(180,240,120,", "rgba(255,200,120,"] },
+  newyear: { emoji: "✨", colors: ["rgba(255,220,100,", "rgba(255,160,80,"] },
+  lunar: { emoji: "🧧", colors: ["rgba(255,80,80,", "rgba(255,200,100,"] }
+};
+function detectTodayFestival(){
+  var urlFest = new URLSearchParams(window.location.search).get("fest");
+  if(urlFest && FESTIVAL_PARTICLES[urlFest]) return urlFest;
+  var now = new Date();
+  var y = now.getFullYear(), m = now.getMonth()+1, d = now.getDate();
+  var lunarKey = y+"-"+m+"-"+d;
+  var key = m+"-"+d;
+  // 遊戲六大節日優先
+  if(GAME_FESTIVALS[lunarKey]){
+    if(lunarKey.indexOf("-12-25") !== -1) return "christmas";
+    if(lunarKey.indexOf("-1-1") !== -1) return "newyear";
+    if(lunarKey.indexOf("-2-14") !== -1) return "valentine";
+    if(lunarKey.indexOf("-3-28") !== -1 || lunarKey.indexOf("-3-2") !== -1) return "easter";
+    if(lunarKey.indexOf("-10-31") !== -1) return "halloween";
+  }
+  // 農曆節日
+  if(LUNAR_EVENTS[lunarKey]){
+    if(lunarKey.indexOf("-2-17") !== -1 || lunarKey.indexOf("-2-6") !== -1) return "lunar";
+    return "lunar";
+  }
+  // 舊 FESTIVALS
+  if(FESTIVALS[key]){
+    if(key === "12-25") return "christmas";
+    if(key === "1-1" || key === "12-31") return "newyear";
+    if(key === "2-14") return "valentine";
+    if(key === "10-31") return "halloween";
+    if(key === "8-15") return "lunar";
+  }
+  return "none";
+}
+function applyTodayFestival(){
+  TODAY_FESTIVAL = detectTodayFestival();
+  document.body.className = document.body.className.replace(/festival-\w+/g, "").trim();
+  if(TODAY_FESTIVAL !== "none"){
+    document.body.classList.add("festival-" + TODAY_FESTIVAL);
+  }
+  initBg(); // 重新初始化粒子（顏色會變）
+  drawBg();
 }
 var SHORTS = [
   { id: "FpjqhpQYaqE", title: "Official Short 1" },
@@ -806,6 +891,7 @@ m3Init(); initMerge(); buildShortsGrid();
     else saved = "zh";
   }
   applyLang(saved);
+  applyTodayFestival();
   renderCalendar(); refreshTeaStatus();
   setInterval(refreshTeaStatus, 1000);
   setInterval(function(){ if(!selectedDate){ document.getElementById("diaryText").textContent = t("diaryPlaceholder"); } }, 5000);
