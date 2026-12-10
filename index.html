@@ -169,6 +169,25 @@ body.festival-newyear{--bg1:#ffe8d8;--bg2:#ffd0b0;--bg3:#e8a080;--accent:#c03020
 body.night.festival-newyear{--bg1:#1a0a0a;--bg2:#2a1010;--bg3:#3a1818;--accent:#ff7060}
 body.festival-lunar{--bg1:#ffe8e0;--bg2:#ffd0b8;--bg3:#e8a080;--accent:#c03030;--gold:#ffd166}
 body.night.festival-lunar{--bg1:#1a0a0a;--bg2:#2a1010;--bg3:#3a1818;--accent:#ff6060}
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:9998;
+  border:3px solid transparent;transition:border-color .4s;
+}
+body.festival-christmas::after{border-color:#ff6060;animation:frameGlow 2s infinite}
+body.festival-halloween::after{border-color:#c060ff;animation:frameGlow 2s infinite}
+body.festival-valentine::after{border-color:#ff80b0;animation:frameGlow 2s infinite}
+body.festival-easter::after{border-color:#80d060;animation:frameGlow 2s infinite}
+body.festival-newyear::after{border-color:#ffd166;animation:frameGlow 2s infinite}
+body.festival-lunar::after{border-color:#ff6060;animation:frameGlow 2s infinite}
+@keyframes frameGlow{0%,100%{opacity:0.3}50%{opacity:1}}
+.fest-preview{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;justify-content:center}
+.fest-preview button{
+  background:var(--card);border:1px solid var(--card-border);color:var(--text);
+  padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;
+  transition:all .25s;font-family:inherit;
+}
+.fest-preview button:hover{background:var(--gold);color:#fff;border-color:var(--gold)}
+.fest-preview button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
 </style>
 </head>
 <body>
@@ -280,6 +299,7 @@ body.night.festival-lunar{--bg1:#1a0a0a;--bg2:#2a1010;--bg3:#3a1818;--accent:#ff
         <h5 id="diaryTitle">管家日記</h5>
         <div id="diaryText">點擊日期查看管家日記</div>
         <div class="story" id="diaryStory"></div>
+       <div class="fest-preview" id="festPreview"></div>
       </div>
     </div>
   </div>
@@ -410,7 +430,8 @@ function applyLang(lang){
   refreshTeaStatus(); renderCalendar();
   if(typeof updateM3Score === "function") updateM3Score();
   if(typeof updateMergeScore === "function") updateMergeScore();
-  if(!selectedDate){ document.getElementById("diaryText").textContent = t("diaryPlaceholder"); }
+  if(!selectedDate){ document.getElementById("diaryText").textContent = t("diaryPlaceholder"); 
+  if(typeof buildFestPreview === "function") buildFestPreview();}
 }
 var isNight = false;
 function toggleDayNight(){
@@ -446,6 +467,32 @@ function toggleSound(){
   document.getElementById("btnSound").classList.toggle("active", soundOn);
   if(soundOn){ getAudioCtx(); playClick(); }
 }
+var bgmTimer = null;
+var bgmPlaying = false;
+var BGM_NOTES = {
+  none: [261.63, 293.66, 329.63, 392.00, 440.00],
+  christmas: [523.25, 523.25, 523.25, 659.25, 783.99, 1046.50],
+  newyear: [392.00, 523.25, 659.25, 783.99, 1046.50],
+  lunar: [392.00, 440.00, 523.25, 659.25, 783.99],
+  valentine: [523.25, 659.25, 783.99, 1046.50],
+  easter: [659.25, 783.99, 1046.50, 1318.51],
+  halloween: [440.00, 523.25, 622.25, 783.99]
+};
+function playFestivalBgm(fest){
+  if(bgmTimer){ clearInterval(bgmTimer); bgmTimer = null; }
+  if(!soundOn || fest === "none"){
+    if(fest === "none") bgmPlaying = false;
+    return;
+  }
+  bgmPlaying = true;
+  var notes = BGM_NOTES[fest] || BGM_NOTES.none;
+  var idx = 0;
+  bgmTimer = setInterval(function(){
+    if(!soundOn){ return; }
+    playTone(notes[idx % notes.length], 0.4, 0.08);
+    idx++;
+  }, 500);
+}
 var bgCanvas = document.getElementById("bgCanvas");
 var bgCtx = bgCanvas.getContext("2d");
 var bgParticles = [];
@@ -454,13 +501,13 @@ function initBg(){
   bgParticles = [];
   var fest = FESTIVAL_PARTICLES[TODAY_FESTIVAL] || FESTIVAL_PARTICLES.none;
   var hasEmoji = !!fest.emoji;
-  var count = isNight ? 80 : 40;
+  var count = isNight ? 120 : 80;
   for(var i=0;i<count;i++){
-    var isFest = hasEmoji && Math.random() < 0.4;
+    var isFest = hasEmoji && Math.random() < 0.7;
     bgParticles.push({
       x:Math.random()*bgCanvas.width,
       y:Math.random()*bgCanvas.height,
-      r: isFest ? Math.random()*1.5+1.5 : Math.random()*2+0.5,
+      r: isFest ? Math.random()*2+3 : Math.random()*2+0.5,
       vx:(Math.random()-0.5)*0.3,
       vy: isFest ? Math.random()*0.4+0.2 : (Math.random()-0.5)*0.3,
       a:Math.random()*0.6+0.3,
@@ -613,6 +660,35 @@ function buildShortsGrid(){
     item.appendChild(img); item.appendChild(play);
     item.addEventListener("click", function(){ openShorts(i); });
     grid.appendChild(item);
+  });
+}
+var FEST_BUTTONS = [
+  { id: "none", label: "🌲 平日" },
+  { id: "christmas", label: "🎄 聖誕" },
+  { id: "newyear", label: "🎆 元旦" },
+  { id: "lunar", label: "🧧 農曆新年" },
+  { id: "valentine", label: "💝 情人節" },
+  { id: "easter", label: "🐣 復活節" },
+  { id: "halloween", label: "🎃 萬聖節" }
+];
+function buildFestPreview(){
+  var wrap = document.getElementById("festPreview");
+  if(!wrap) return;
+  wrap.innerHTML = "";
+  FEST_BUTTONS.forEach(function(f){
+    var btn = document.createElement("button");
+    btn.textContent = f.label;
+    if(TODAY_FESTIVAL === f.id) btn.classList.add("active");
+    btn.addEventListener("click", function(){
+      TODAY_FESTIVAL = f.id;
+      document.body.className = document.body.className.replace(/festival-\w+/g, "").trim();
+      if(f.id !== "none") document.body.classList.add("festival-" + f.id);
+      initBg();
+      playFestivalBgm(f.id);
+      buildFestPreview();
+      playClick();
+    });
+    wrap.appendChild(btn);
   });
 }
 function openShorts(i){
@@ -893,6 +969,8 @@ m3Init(); initMerge(); buildShortsGrid();
   }
   applyLang(saved);
   applyTodayFestival();
+  buildFestPreview();
+  if(TODAY_FESTIVAL !== "none") setTimeout(function(){ playFestivalBgm(TODAY_FESTIVAL); }, 500);
   drawBg();
   renderCalendar(); refreshTeaStatus();
   setInterval(refreshTeaStatus, 1000);
