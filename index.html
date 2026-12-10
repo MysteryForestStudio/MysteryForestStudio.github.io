@@ -148,8 +148,10 @@ footer a:hover{color:var(--gold)}
 .shorts-lb-controls button{background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);color:#fff;padding:10px 20px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;transition:background .2s}
 .shorts-lb-controls button:hover{background:rgba(255,255,255,0.3)}
 .shorts-lb-close{position:absolute;top:20px;right:20px;background:rgba(255,255,255,0.2);border:none;color:#fff;width:44px;height:44px;border-radius:50%;font-size:24px;cursor:pointer;font-family:inherit}
+.cal-day.lunar{background:rgba(100,180,255,0.3);font-weight:700}
+.cal-day.festival{background:rgba(255,100,50,0.3);font-weight:700}
 </style>
-</head> 
+</head>
 <body>
 <canvas id="bgCanvas"></canvas>
 <div class="wrap">
@@ -712,6 +714,19 @@ var FESTIVALS = {
   "6-1":"兒童節","7-1":"香港回歸","8-15":"中秋節","9-1":"開學日","10-31":"萬聖節",
   "11-11":"光棍節","12-25":"聖誕節","12-31":"跨年夜"
 };
+var LUNAR_EVENTS = {
+  "2026-2-17":"農曆新年","2026-3-3":"元宵節","2026-4-5":"清明節",
+  "2026-6-19":"端午節","2026-8-15":"七夕","2026-9-25":"中秋節",
+  "2026-10-18":"重陽節","2026-12-21":"冬至",
+  "2027-2-6":"農曆新年","2027-2-20":"元宵節","2027-4-5":"清明節",
+  "2027-6-9":"端午節","2027-8-4":"七夕","2027-9-15":"中秋節",
+  "2027-10-8":"重陽節","2027-12-22":"冬至"
+};
+var GAME_FESTIVALS = {
+  "2026-12-25":"🎄 聖誕節限定","2027-1-1":"🎆 元旦限定",
+  "2027-2-14":"💝 情人節限定","2027-3-28":"🐣 復活節限定",
+  "2027-10-31":"🎃 萬聖節限定"
+};
 var VERSION_DAYS = { "11-24":"v1.0.12","11-29":"v1.0.13","11-30":"v1.0.14","12-5":"v1.0.15","12-7":"v1.0.16","12-9":"v1.0.18" };
 function renderCalendar(){
   var y = calDate.getFullYear(), m = calDate.getMonth();
@@ -730,6 +745,9 @@ function renderCalendar(){
       var el = document.createElement("div"); el.className = "cal-day"; el.textContent = day;
       var key = (m+1)+"-"+day;
       if(FESTIVALS[key]) el.classList.add("festival");
+      var lunarKey = y+"-"+(m+1)+"-"+day;
+    if(LUNAR_EVENTS[lunarKey]) el.classList.add("lunar");
+    if(GAME_FESTIVALS[lunarKey]) el.classList.add("festival");
       if(today.getFullYear()===y && today.getMonth()===m && today.getDate()===day) el.classList.add("today");
       el.addEventListener("click", function(){ selectedDate={y:y,m:m+1,d:day}; showDiary(y,m+1,day); });
       grid.appendChild(el);
@@ -742,19 +760,30 @@ function showDiary(y,m,d){
   var text = document.getElementById("diaryText");
   var story = document.getElementById("diaryStory");
   title.textContent = t("diaryTitle") + " · " + y + "/" + m + "/" + d;
+  var lunarKey2 = y+"-"+m+"-"+d;
+  if(GAME_FESTIVALS[lunarKey2]){
+    text.textContent = "🎉 遊戲節日：" + GAME_FESTIVALS[lunarKey2] + " 進行中！";
+    story.textContent = "📖 管家小故事：森林正為節日佈置，快啲入遊戲一齊慶祝啦！";
+    return;
+  }
+  if(LUNAR_EVENTS[lunarKey2]){
+    text.textContent = "🏮 農曆節日：" + LUNAR_EVENTS[lunarKey2];
+    story.textContent = "📖 管家小故事：今日係" + LUNAR_EVENTS[lunarKey2] + "，森林彌漫住節日氣氛。";
+    return;
+  }
   if(VERSION_DAYS[key]){ text.textContent = t("diaryVersion"); story.textContent = ""; }
-  else if(FESTIVALS[key]){ text.textContent = t("diaryFestival",{name:FESTIVALS[key]}); story.textContent = ""; }
-  else { text.textContent = t("diaryNormal"); story.textContent = t("diaryNormalStory"); }
-}
+    else if(FESTIVALS[key]){ text.textContent = t("diaryFestival",{name:FESTIVALS[key]}); story.textContent = ""; }
+    else { text.textContent = t("diaryNormal"); story.textContent = t("diaryNormalStory"); }
+  }
 document.getElementById("calPrev").addEventListener("click", function(){ calDate.setMonth(calDate.getMonth()-1); renderCalendar(); playClick(); });
 document.getElementById("calNext").addEventListener("click", function(){ calDate.setMonth(calDate.getMonth()+1); renderCalendar(); playClick(); });
 document.querySelectorAll(".lang-switch button").forEach(function(b){ b.addEventListener("click", function(){ applyLang(b.dataset.lang); playClick(); }); });
 document.getElementById("btnDayNight").addEventListener("click", toggleDayNight);
 document.getElementById("btnSound").addEventListener("click", toggleSound);
-window.addEventListener("resize", function(){ resizeBg(); resizeFw(); initBg(); });
+window.addEventListener("resize", function(){ resizeBg(); resizeFw(); initBg(); }); 
 (function boot(){
-  resizeBg(); resizeFw(); initBg(); drawBg(); drawFw();
-  m3Init(); initMerge(); buildShortsGrid();
+resizeBg(); resizeFw(); initBg(); drawBg(); drawFw();
+m3Init(); initMerge(); buildShortsGrid();
   var saved = null;
   try{ saved = localStorage.getItem(LANG_KEY); }catch(e){}
   if(!saved){
