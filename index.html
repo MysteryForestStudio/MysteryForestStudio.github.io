@@ -557,7 +557,7 @@ function bgmPlayNote(freq, startTime, dur, vel){
   osc2.stop(startTime + attack + decay + 0.05);
 }
 
-function bgmSchedule(){
+function bgmSchedule(fest){
   if(!bgmCtx) return;
   var notes = BGM_NOTES[fest] || BGM_NOTES.none;
   var lookahead = 0.6;
