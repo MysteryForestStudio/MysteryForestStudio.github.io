@@ -811,14 +811,13 @@ function refreshCapsule(){
   var dateStr = currentLang === "en" ? ("📅 " + y + "/" + m + "/" + d + " (" + dow + ")") : ("📅 " + y + "年" + m + "月" + d + "日（" + dow + "）");
   dateEl.textContent = dateStr;
   if(TODAY_FESTIVAL !== "none"){
-    var festNames = {
-      christmas: currentLang === "en" ? "🎄 Christmas" : (currentLang === "ja" ? "🎄 クリスマス" : "🎄 聖誕節"),
-      newyear: currentLang === "en" ? "🎆 New Year" : (currentLang === "ja" ? "🎆 元日" : "🎆 元旦"),
-      lunar: currentLang === "en" ? "🧧 Lunar New Year" : (currentLang === "ja" ? "🧧 旧正月" : "🧧 農曆新年"),
-      valentine: currentLang === "en" ? "💝 Valentine's" : (currentLang === "ja" ? "💝 バレンタイン" : "💝 情人節"),
-      easter: currentLang === "en" ? "🐣 Easter" : (currentLang === "ja" ? "🐣 イースター" : "🐣 復活節"),
-      halloween: currentLang === "en" ? "🎃 Halloween" : (currentLang === "ja" ? "🎃 ハロウィン" : "🎃 萬聖節")
-    };
+    var festDisplay = getFestName(TODAY_FESTIVAL);
+    var activeLabel = currentLang === "en" ? "Special day ongoing: " : (currentLang === "ja" ? "特別な日開催中：" : "特別日子進行中：");
+    festEl.textContent = "🎉 " + activeLabel + festDisplay;
+    festEl.className = "cap-sub";
+    capEl.classList.add("active");
+    return;
+  }
     var activeLabel = currentLang === "en" ? "Special day ongoing: " : (currentLang === "ja" ? "特別な日開催中：" : "特別日子進行中：");
     festEl.textContent = "🎉 " + activeLabel + (festNames[TODAY_FESTIVAL] || TODAY_FESTIVAL);
     festEl.className = "cap-sub";
@@ -1083,10 +1082,23 @@ var EASTER_DATES = {
   2046:[3,25], 2047:[4,14], 2048:[4,5]
 };
 var GAME_FESTIVALS = {
-  "2026-12-25":"🎄 聖誕節限定","2027-1-1":"🎆 元旦限定",
-  "2027-2-14":"💝 情人節限定","2027-3-28":"🐣 復活節限定",
-  "2027-10-31":"🎃 萬聖節限定"
+  "2026-12-25":"christmas","2027-1-1":"newyear",
+  "2027-2-14":"valentine","2027-3-28":"easter",
+  "2027-10-31":"halloween"
 };
+var FEST_NAMES_I18N = {
+  christmas: { zh: "🎄 聖誕節限定", en: "🎄 Christmas Limited", ja: "🎄 クリスマス限定" },
+  newyear: { zh: "🎆 元旦限定", en: "🎆 New Year Limited", ja: "🎆 元日限定" },
+  lunar: { zh: "🧧 農曆新年限定", en: "🧧 Lunar New Year Limited", ja: "🧧 旧正月限定" },
+  valentine: { zh: "💝 情人節限定", en: "💝 Valentine's Limited", ja: "💝 バレンタイン限定" },
+  easter: { zh: "🐣 復活節限定", en: "🐣 Easter Limited", ja: "🐣 イースター限定" },
+  halloween: { zh: "🎃 萬聖節限定", en: "🎃 Halloween Limited", ja: "🎃 ハロウィン限定" }
+};
+function getFestName(festId){
+  var names = FEST_NAMES_I18N[festId];
+  if(!names) return festId;
+  return names[currentLang] || names.zh;
+}
 var VERSION_DAYS = { "11-24":"v1.0.12","11-29":"v1.0.13","11-30":"v1.0.14","12-5":"v1.0.15","12-7":"v1.0.16","12-9":"v1.0.18" };
 function renderCalendar(){
   var y = calDate.getFullYear(), m = calDate.getMonth();
@@ -1107,7 +1119,9 @@ function renderCalendar(){
       var lunarKey = y+"-"+(m+1)+"-"+day;
       el.innerHTML = '<span class="cal-num">' + day + '</span>';
       var tagText = "";
-      if(GAME_FESTIVALS[lunarKey]) tagText = GAME_FESTIVALS[lunarKey].split(" ")[1] || GAME_FESTIVALS[lunarKey];
+      if(GAME_FESTIVALS[lunarKey]){
+        tagText = getFestName(GAME_FESTIVALS[lunarKey]).replace(/^[^\s]+\s/, "");
+      }
       else if(LUNAR_EVENTS[lunarKey]) tagText = LUNAR_EVENTS[lunarKey];
       if(tagText){
         el.innerHTML += '<span class="cal-tag">' + tagText + '</span>';
@@ -1134,8 +1148,12 @@ function showDiary(y,m,d){
   title.textContent = t("diaryTitle") + " · " + y + "/" + m + "/" + d;
   var lunarKey2 = y+"-"+m+"-"+d;
   if(GAME_FESTIVALS[lunarKey2]){
-    text.textContent = "🎉 遊戲節日：" + GAME_FESTIVALS[lunarKey2] + " 進行中！";
-    story.textContent = "📖 管家小故事：森林正為節日佈置，快啲入遊戲一齊慶祝啦！";
+    var festDisplay = getFestName(GAME_FESTIVALS[lunarKey2]);
+    var activePrefix = currentLang === "en" ? "🎉 Game Festival: " : (currentLang === "ja" ? "🎉 ゲームフェス：" : "🎉 遊戲節日：");
+    var activeSuffix = currentLang === "en" ? " is live!" : (currentLang === "ja" ? " 開催中！" : " 進行中！");
+    var storyPrefix = currentLang === "en" ? "📖 Steward's Story: The forest is decorating for the festival. Join in the game to celebrate!" : (currentLang === "ja" ? "📖 執事の小話：森はフェスの飾り付け中。ゲームで一緒にお祝いしよう！" : "📖 管家小故事：森林正為節日佈置，快啲入遊戲一齊慶祝啦！");
+    text.textContent = activePrefix + festDisplay + activeSuffix;
+    story.textContent = storyPrefix;
     return;
   }
   if(LUNAR_EVENTS[lunarKey2]){
