@@ -196,6 +196,9 @@ body.festival-lunar::after{border-color:#ff6060;animation:frameGlow 2s infinite}
 }
 .cal-capsule.active{background:linear-gradient(135deg,var(--gold),#c08010);color:#fff;border-color:var(--gold)}
 .cal-capsule .cap-sub{font-size:12px;opacity:0.85;font-weight:500}
+body.festival-anniversary{--bg1:#fff0e0;--bg2:#ffe0c0;--bg3:#e8c0a0;--accent:#d06080;--gold:#ffd166}
+body.night.festival-anniversary{--bg1:#2a1a0a;--bg2:#3a2010;--bg3:#4a2820;--accent:#ff80a0}
+body.festival-anniversary::after{border-color:#ff80a0;animation:frameGlow 2s infinite}
 </style>
 </head>
 <body>
@@ -497,7 +500,8 @@ var BGM_NOTES = {
   lunar: [392.00, 440.00, 523.25, 659.25, 783.99, 659.25, 523.25, 440.00],
   valentine: [523.25, 659.25, 783.99, 1046.50, 783.99, 659.25, 587.33, 523.25],
   easter: [659.25, 783.99, 1046.50, 1318.51, 1046.50, 783.99, 659.25, 523.25],
-  halloween: [440.00, 523.25, 622.25, 783.99, 622.25, 523.25, 440.00, 392.00]
+  halloween: [440.00, 523.25, 622.25, 783.99, 622.25, 523.25, 440.00, 392.00],
+  anniversary: [523.25, 659.25, 783.99, 1046.50, 783.99, 659.25, 523.25, 392.00]
 };
 var bgmCtx = null;
 var bgmMaster = null;
@@ -555,7 +559,7 @@ function bgmPlayNote(freq, startTime, dur, vel){
 
 function bgmSchedule(){
   if(!bgmCtx) return;
-  var notes = BGM_NOTES[TODAY_FESTIVAL] || BGM_NOTES.none;
+  var notes = BGM_NOTES[fest] || BGM_NOTES.none;
   var lookahead = 0.6;
   while(bgmNextTime < bgmCtx.currentTime + lookahead){
     var note = notes[bgmStep % notes.length];
@@ -579,8 +583,8 @@ function playFestivalBgm(fest){
   bgmMaster.gain.cancelScheduledValues(ctx.currentTime);
   bgmMaster.gain.setValueAtTime(bgmMaster.gain.value, ctx.currentTime);
   bgmMaster.gain.linearRampToValueAtTime(BGM_VOLUME, ctx.currentTime + 1.2);
-  bgmScheduler = setInterval(bgmSchedule, 120);
-  bgmSchedule();
+  bgmScheduler = setInterval(function(){ bgmSchedule(fest); }, 120);
+  bgmSchedule(fest);
 }
 
 function stopFestivalBgm(){
@@ -701,7 +705,8 @@ var FESTIVAL_PARTICLES = {
   valentine: { emoji: "💖", colors: ["rgba(255,120,180,", "rgba(255,180,220,"] },
   easter: { emoji: "🌸", colors: ["rgba(180,240,120,", "rgba(255,200,120,"] },
   newyear: { emoji: "✨", colors: ["rgba(255,220,100,", "rgba(255,160,80,"] },
-  lunar: { emoji: "🧧", colors: ["rgba(255,80,80,", "rgba(255,200,100,"] }
+  lunar: { emoji: "🧧", colors: ["rgba(255,80,80,", "rgba(255,200,100,"] },
+  anniversary: { emoji: "🎂", colors: ["rgba(255,200,100,", "rgba(255,150,200,"] }
 };
 function detectTodayFestival(){
   var urlFest = new URLSearchParams(window.location.search).get("fest");
@@ -717,6 +722,7 @@ function detectTodayFestival(){
     if(lunarKey.indexOf("-2-14") !== -1) return "valentine";
     if(lunarKey.indexOf("-3-28") !== -1 || lunarKey.indexOf("-3-2") !== -1) return "easter";
     if(lunarKey.indexOf("-10-31") !== -1) return "halloween";
+    if(lunarKey.indexOf("-9-22") !== -1) return "anniversary";
   }
   var easter = EASTER_DATES[y];
   if(easter && m === easter[0] && Math.abs(d - easter[1]) <= 1){
@@ -775,7 +781,8 @@ function getFestButtons(){
     { id: "lunar", label: lang === "en" ? "🧧 Lunar NY" : (lang === "ja" ? "🧧 旧正月" : "🧧 農曆新年") },
     { id: "valentine", label: lang === "en" ? "💝 Valentine" : (lang === "ja" ? "💝 バレンタイン" : "💝 情人") },
     { id: "easter", label: lang === "en" ? "🐣 Easter" : (lang === "ja" ? "🐣 イースター" : "🐣 復活") },
-    { id: "halloween", label: lang === "en" ? "🎃 Halloween" : (lang === "ja" ? "🎃 ハロウィン" : "🎃 萬聖") }
+    { id: "halloween", label: lang === "en" ? "🎃 Halloween" : (lang === "ja" ? "🎃 ハロウィン" : "🎃 萬聖") },
+    { id: "anniversary", label: lang === "en" ? "🎂 Anniversary" : (lang === "ja" ? "🎂 周年記念" : "🎂 週年慶") }
   ];
 }
 function buildFestPreview(){
@@ -792,7 +799,7 @@ function buildFestPreview(){
       document.body.className = document.body.className.replace(/festival-\w+/g, "").trim();
       if(f.id !== "none") document.body.classList.add("festival-" + f.id);
       initBg();
-      if(f.id === "none") stopFestivalBgm(); else playFestivalBgm(f.id);
+      playFestivalBgm(f.id);
       buildFestPreview();
       refreshCapsule();
       playClick();
@@ -1080,7 +1087,8 @@ var EASTER_DATES = {
 var GAME_FESTIVALS = {
   "2026-12-25":"christmas","2027-1-1":"newyear",
   "2027-2-14":"valentine","2027-3-28":"easter",
-  "2027-10-31":"halloween"
+  "2027-10-31":"halloween","2026-9-22":"anniversary","2027-9-22":"anniversary",
+  "2028-9-22":"anniversary","2029-9-22":"anniversary","2030-9-22":"anniversary"
 };
 var FEST_NAMES_I18N = {
   christmas: { zh: "🎄 聖誕節限定", en: "🎄 Christmas Limited", ja: "🎄 クリスマス限定" },
@@ -1088,7 +1096,8 @@ var FEST_NAMES_I18N = {
   lunar: { zh: "🧧 農曆新年限定", en: "🧧 Lunar New Year Limited", ja: "🧧 旧正月限定" },
   valentine: { zh: "💝 情人節限定", en: "💝 Valentine's Limited", ja: "💝 バレンタイン限定" },
   easter: { zh: "🐣 復活節限定", en: "🐣 Easter Limited", ja: "🐣 イースター限定" },
-  halloween: { zh: "🎃 萬聖節限定", en: "🎃 Halloween Limited", ja: "🎃 ハロウィン限定" }
+  halloween: { zh: "🎃 萬聖節限定", en: "🎃 Halloween Limited", ja: "🎃 ハロウィン限定" },
+  anniversary: { zh: "🎂 Studio 週年慶", en: "🎂 Studio Anniversary", ja: "🎂 スタジオ周年記念" }
 };
 function getFestName(festId){
   var names = FEST_NAMES_I18N[festId];
