@@ -407,7 +407,9 @@ function applyLang(lang){
   document.getElementById("shortsNext").textContent = t("shortsNext");
   document.querySelectorAll(".lang-switch button").forEach(function(b){ b.classList.toggle("active", b.dataset.lang === lang); });
   try{ localStorage.setItem(LANG_KEY, lang); }catch(e){}
-  refreshTeaStatus(); renderCalendar(); updateM3Score(); updateMergeScore();
+  refreshTeaStatus(); renderCalendar();
+  if(typeof updateM3Score === "function") updateM3Score();
+  if(typeof updateMergeScore === "function") updateMergeScore();
   if(!selectedDate){ document.getElementById("diaryText").textContent = t("diaryPlaceholder"); }
 }
 var isNight = false;
