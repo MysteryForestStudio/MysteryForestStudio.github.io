@@ -150,6 +150,12 @@ footer a:hover{color:var(--gold)}
 .shorts-lb-close{position:absolute;top:20px;right:20px;background:rgba(255,255,255,0.2);border:none;color:#fff;width:44px;height:44px;border-radius:50%;font-size:24px;cursor:pointer;font-family:inherit}
 .cal-day.lunar{background:rgba(100,180,255,0.3);font-weight:700}
 .cal-day.festival{background:rgba(255,100,50,0.3);font-weight:700}
+.cal-day{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px;padding:4px 0}
+.cal-num{font-size:14px;font-weight:600;line-height:1.2}
+.cal-tag{font-size:9px;line-height:1.1;margin-top:2px;color:#c05020;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+body.night .cal-tag{color:#ffb080}
+.cal-day.lunar .cal-tag{color:#3080c0}
+body.night .cal-day.lunar .cal-tag{color:#80c0ff}
 </style>
 </head>
 <body>
@@ -739,15 +745,22 @@ function renderCalendar(){
   var firstDay = new Date(y,m,1).getDay();
   var daysInMonth = new Date(y,m+1,0).getDate();
   for(var i=0;i<firstDay;i++){ var el=document.createElement("div"); el.className="cal-day empty"; grid.appendChild(el); }
-  var today = new Date();
+  var today = new Date(); 
   for(var d=1;d<=daysInMonth;d++){
     (function(day){
-      var el = document.createElement("div"); el.className = "cal-day"; el.textContent = day;
+      var el = document.createElement("div"); el.className = "cal-day";
       var key = (m+1)+"-"+day;
-      if(FESTIVALS[key]) el.classList.add("festival");
       var lunarKey = y+"-"+(m+1)+"-"+day;
-    if(LUNAR_EVENTS[lunarKey]) el.classList.add("lunar");
-    if(GAME_FESTIVALS[lunarKey]) el.classList.add("festival");
+      el.innerHTML = '<span class="cal-num">' + day + '</span>';
+      var tagText = "";
+      if(GAME_FESTIVALS[lunarKey]) tagText = GAME_FESTIVALS[lunarKey].split(" ")[1] || GAME_FESTIVALS[lunarKey];
+      else if(LUNAR_EVENTS[lunarKey]) tagText = LUNAR_EVENTS[lunarKey];
+      if(tagText){
+        el.innerHTML += '<span class="cal-tag">' + tagText + '</span>';
+      }
+      if(FESTIVALS[key]) el.classList.add("festival");
+      if(LUNAR_EVENTS[lunarKey]) el.classList.add("lunar");
+      if(GAME_FESTIVALS[lunarKey]) el.classList.add("festival");
       if(today.getFullYear()===y && today.getMonth()===m && today.getDate()===day) el.classList.add("today");
       el.addEventListener("click", function(){ selectedDate={y:y,m:m+1,d:day}; showDiary(y,m+1,day); });
       grid.appendChild(el);
