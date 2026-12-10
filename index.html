@@ -440,6 +440,8 @@ function applyLang(lang){
   document.querySelectorAll(".lang-switch button").forEach(function(b){ b.classList.toggle("active", b.dataset.lang === lang); });
   try{ localStorage.setItem(LANG_KEY, lang); }catch(e){}
   refreshTeaStatus(); renderCalendar();
+  if(typeof refreshCapsule === "function") refreshCapsule();
+  if(typeof buildFestPreview === "function") buildFestPreview();
   if(typeof updateM3Score === "function") updateM3Score();
   if(typeof updateMergeScore === "function") updateMergeScore();
   if(!selectedDate){ document.getElementById("diaryText").textContent = t("diaryPlaceholder"); 
@@ -763,20 +765,24 @@ function buildShortsGrid(){
     grid.appendChild(item);
   });
 }
-var FEST_BUTTONS = [
-  { id: "none", label: "🌲 平日" },
-  { id: "christmas", label: "🎄 聖誕" },
-  { id: "newyear", label: "🎆 元旦" },
-  { id: "lunar", label: "🧧 農曆新年" },
-  { id: "valentine", label: "💝 情人節" },
-  { id: "easter", label: "🐣 復活節" },
-  { id: "halloween", label: "🎃 萬聖節" }
-];
+function getFestButtons(){
+  var lang = currentLang;
+  return [
+    { id: "none", label: lang === "en" ? "🌲 Normal" : (lang === "ja" ? "🌲 平日" : "🌲 平日") },
+    { id: "christmas", label: lang === "en" ? "🎄 Christmas" : (lang === "ja" ? "🎄 クリスマス" : "🎄 聖誕") },
+    { id: "newyear", label: lang === "en" ? "🎆 New Year" : (lang === "ja" ? "🎆 元日" : "🎆 元旦") },
+    { id: "lunar", label: lang === "en" ? "🧧 Lunar NY" : (lang === "ja" ? "🧧 旧正月" : "🧧 農曆新年") },
+    { id: "valentine", label: lang === "en" ? "💝 Valentine" : (lang === "ja" ? "💝 バレンタイン" : "💝 情人") },
+    { id: "easter", label: lang === "en" ? "🐣 Easter" : (lang === "ja" ? "🐣 イースター" : "🐣 復活") },
+    { id: "halloween", label: lang === "en" ? "🎃 Halloween" : (lang === "ja" ? "🎃 ハロウィン" : "🎃 萬聖") }
+  ];
+}
 function buildFestPreview(){
   var wrap = document.getElementById("festPreview");
   if(!wrap) return;
   wrap.innerHTML = "";
-  FEST_BUTTONS.forEach(function(f){
+  var btns = getFestButtons();
+  btns.forEach(function(f){
     var btn = document.createElement("button");
     btn.textContent = f.label;
     if(TODAY_FESTIVAL === f.id) btn.classList.add("active");
@@ -785,8 +791,9 @@ function buildFestPreview(){
       document.body.className = document.body.className.replace(/festival-\w+/g, "").trim();
       if(f.id !== "none") document.body.classList.add("festival-" + f.id);
       initBg();
-      playFestivalBgm(f.id);
+      if(f.id === "none") stopFestivalBgm(); else playFestivalBgm(f.id);
       buildFestPreview();
+      refreshCapsule();
       playClick();
     });
     wrap.appendChild(btn);
@@ -799,11 +806,21 @@ function refreshCapsule(){
   if(!dateEl || !festEl) return;
   var now = new Date();
   var y = now.getFullYear(), m = now.getMonth()+1, d = now.getDate();
-  var dow = ["日","一","二","三","四","五","六"][now.getDay()];
-  dateEl.textContent = "📅 " + y + "年" + m + "月" + d + "日（" + dow + "）";
+  var dowArr = currentLang === "ja" ? ["日","月","火","水","木","金","土"] : (currentLang === "en" ? ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"] : ["日","一","二","三","四","五","六"]);
+  var dow = dowArr[now.getDay()];
+  var dateStr = currentLang === "en" ? ("📅 " + y + "/" + m + "/" + d + " (" + dow + ")") : ("📅 " + y + "年" + m + "月" + d + "日（" + dow + "）");
+  dateEl.textContent = dateStr;
   if(TODAY_FESTIVAL !== "none"){
-    var festNames = {christmas:"🎄 聖誕節",newyear:"🎆 元旦",lunar:"🧧 農曆新年",valentine:"💝 情人節",easter:"🐣 復活節",halloween:"🎃 萬聖節"};
-    festEl.textContent = "🎉 特別日子進行中：" + (festNames[TODAY_FESTIVAL] || TODAY_FESTIVAL);
+    var festNames = {
+      christmas: currentLang === "en" ? "🎄 Christmas" : (currentLang === "ja" ? "🎄 クリスマス" : "🎄 聖誕節"),
+      newyear: currentLang === "en" ? "🎆 New Year" : (currentLang === "ja" ? "🎆 元日" : "🎆 元旦"),
+      lunar: currentLang === "en" ? "🧧 Lunar New Year" : (currentLang === "ja" ? "🧧 旧正月" : "🧧 農曆新年"),
+      valentine: currentLang === "en" ? "💝 Valentine's" : (currentLang === "ja" ? "💝 バレンタイン" : "💝 情人節"),
+      easter: currentLang === "en" ? "🐣 Easter" : (currentLang === "ja" ? "🐣 イースター" : "🐣 復活節"),
+      halloween: currentLang === "en" ? "🎃 Halloween" : (currentLang === "ja" ? "🎃 ハロウィン" : "🎃 萬聖節")
+    };
+    var activeLabel = currentLang === "en" ? "Special day ongoing: " : (currentLang === "ja" ? "特別な日開催中：" : "特別日子進行中：");
+    festEl.textContent = "🎉 " + activeLabel + (festNames[TODAY_FESTIVAL] || TODAY_FESTIVAL);
     festEl.className = "cap-sub";
     capEl.classList.add("active");
     return;
@@ -831,7 +848,9 @@ function refreshCapsule(){
     }
   }
   if(nextFest){
-    festEl.textContent = "⏳ 距離下一個特別日子【" + nextFest.name + "】還有 " + nextFest.days + " 天";
+    var prefix = currentLang === "en" ? "⏳ Next special day: " : (currentLang === "ja" ? "⏳ 次の特別な日まで：あと" : "⏳ 距離下一個特別日子【");
+    var suffix = currentLang === "en" ? " in " + nextFest.days + " days" : (currentLang === "ja" ? " " + nextFest.days + " 日" : "】還有 " + nextFest.days + " 天");
+    festEl.textContent = prefix + nextFest.name + suffix;
     festEl.className = "cap-sub";
     capEl.classList.remove("active");
   } else {
@@ -839,6 +858,7 @@ function refreshCapsule(){
     capEl.classList.remove("active");
   }
 }
+
 function openShorts(i){
   shortsIndex = i;
   shortsFrame.src = "https://www.youtube.com/embed/" + SHORTS[i].id + "?autoplay=1&rel=0";
