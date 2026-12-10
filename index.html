@@ -818,12 +818,7 @@ function refreshCapsule(){
     capEl.classList.add("active");
     return;
   }
-    var activeLabel = currentLang === "en" ? "Special day ongoing: " : (currentLang === "ja" ? "特別な日開催中：" : "特別日子進行中：");
-    festEl.textContent = "🎉 " + activeLabel + (festNames[TODAY_FESTIVAL] || TODAY_FESTIVAL);
-    festEl.className = "cap-sub";
-    capEl.classList.add("active");
-    return;
-  }
+
   var nextFest = null, nextDays = 9999;
   var allFests = [];
   var lunarArr = Object.keys(LUNAR_EVENTS);
