@@ -592,12 +592,7 @@ function stopFestivalBgm(){
   bgmPlaying = true;
   var notes = BGM_NOTES[fest] || BGM_NOTES.none;
   var idx = 0;
-  bgmTimer = setInterval(function(){
-    if(!soundOn){ return; }
-    playTone(notes[idx % notes.length], 0.5, 0.18);
-    idx++;
-  }, 500);
-}
+
 var bgCanvas = document.getElementById("bgCanvas");
 var bgCtx = bgCanvas.getContext("2d");
 var bgParticles = [];
