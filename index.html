@@ -589,8 +589,6 @@ function stopFestivalBgm(){
     bgmMaster.gain.linearRampToValueAtTime(0, bgmCtx.currentTime + 0.5);
   }
 }
-  bgmPlaying = true;
-  var notes = BGM_NOTES[fest] || BGM_NOTES.none;
 
 var bgCanvas = document.getElementById("bgCanvas");
 var bgCtx = bgCanvas.getContext("2d");
